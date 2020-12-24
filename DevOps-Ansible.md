@@ -1,4 +1,4 @@
-### This outlines installing Ansible on RH (6/7/8) and example playbook configurations
+### This outlines installing Ansible on RH (6/7/8) and configuring various playbook examples 
 
 ***
 
