@@ -302,7 +302,7 @@ PLAY RECAP *********************************************************************
 192.168.1.160              : ok=2    changed=1    unreachable=0    failed=0
 ```
 
-#### TODO Create Playbook configurations for specific admin tasks.
+#### Playbook configurations for some specific admin tasks.
 * Stop/Restart tomcat service
 * `ansible-playbook tomcat.yml --ask-vault-password --extra-vars '@passwd.yml' --tags=restart`
 * Note: for RH 6 `ansible-playbook tomcat.yml --ask-vault --extra-vars '@passwd.yml' --tags=restart`
@@ -311,11 +311,11 @@ PLAY RECAP *********************************************************************
   become: true
   tasks:
     - name: restart tomcat
-      service: name=tomcat state=restarted
       tags: restart
+      service: name=tomcat state=restarted
     - name: stop tomcat
-      service: name=tomcat state=stopped
       tags: stop
+      service: name=tomcat state=stopped
 ```
 
 ***
