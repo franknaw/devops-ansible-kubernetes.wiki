@@ -355,7 +355,9 @@ PLAY RECAP *********************************************************************
           - "Mongo Status: {{status_results.stdout}}"
       tags: print-status
 ```
-* Just call mongos status ``
+* Just call mongos status 
+* `playbooks]$ ansible-playbook mongo.yml --ask-vault-password --extra-vars '@passwd.yml' --tags=status,print-status`
+
 ***
 
 #### References
