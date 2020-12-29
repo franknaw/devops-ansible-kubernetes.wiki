@@ -370,3 +370,4 @@ PLAY RECAP *********************************************************************
 * https://ahelpme.com/software/ansible/ansible-restart-a-nginx-service-only-if-it-is-running-and-the-configuration-is-ok/
 * https://www.cyberithub.com/ansible-vault-command-examples-encrypt-decrypt-sensitive-data-files/
 * https://www.middlewareinventory.com/blog/ansible-shell-examples/
+* https://ttl255.com/ansible-pass-extra-variables-to-playbook/
