@@ -356,8 +356,8 @@ PLAY RECAP *********************************************************************
       tags: print-status
 ```
 * Just call mongos status 
-* `playbooks]$ ansible-playbook mongo.yml --ask-vault-password --extra-vars '@passwd.yml' --tags=status,print-status`
-
+* `ansible-playbook mongo.yml --ask-vault-password --extra-vars '@passwd.yml' --tags=status,print-status`
+* `ansible-playbook check-servers.yml --ask-vault-password --extra-vars '@passwd.yml' -e "foop=feee"`
 ***
 
 #### References
