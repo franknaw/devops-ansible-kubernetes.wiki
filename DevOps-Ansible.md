@@ -376,3 +376,4 @@ PLAY RECAP *********************************************************************
 * https://www.cyberithub.com/ansible-vault-command-examples-encrypt-decrypt-sensitive-data-files/
 * https://www.middlewareinventory.com/blog/ansible-shell-examples/
 * https://ttl255.com/ansible-pass-extra-variables-to-playbook/
+* https://medium.com/@audun.nes/aborting-target-uses-selinux-but-python-bindings-libselinux-python-arent-installed-f6b9d4542130
