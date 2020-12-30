@@ -186,6 +186,11 @@ total 15M
 * `yum localinstall 'cat rpm-files.txt'`
 * `ansible --version`
 
+* May need to install Python libselinux for RH 6
+* `sudo yum install --downloadonly --downloaddir=/home/foop/ansible-python-rpm/ libselinux-python`
+* `yum localinstall libselinux-python-2.0.94-7.el6.x86_64.rpm`
+
+
 ```
 ansible 2.6.20
   config file = /etc/ansible/ansible.cfg
