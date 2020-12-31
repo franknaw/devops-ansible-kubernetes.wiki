@@ -23,6 +23,7 @@
 ***
 
 ### Install Vagrant RH 8
+Vagrant is a tool for managing virtual machines. Vagrant generalizes virtual machine creation across multiple virtualization tools such as VirtualBox or VMware and even provides remote options for AWS, OpenStack or GCE.
 
 * Install latest version
 ```
