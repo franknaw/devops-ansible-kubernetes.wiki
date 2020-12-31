@@ -377,3 +377,6 @@ PLAY RECAP *********************************************************************
 * https://www.middlewareinventory.com/blog/ansible-shell-examples/
 * https://ttl255.com/ansible-pass-extra-variables-to-playbook/
 * https://medium.com/@audun.nes/aborting-target-uses-selinux-but-python-bindings-libselinux-python-arent-installed-f6b9d4542130
+* https://cloudmesh.github.io/classes/lesson/devops/ansible/ansible-appendix.html
+* https://unix.stackexchange.com/questions/527418/transfer-rpms-file-with-ansible-and-localinstall-them
+
