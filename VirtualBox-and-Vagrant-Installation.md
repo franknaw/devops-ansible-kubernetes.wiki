@@ -1,4 +1,5 @@
 ### Install VirtualBox RH 8
+hypervisor for x86 virtualization
 
 * Download repo file.
 * `wget https://download.virtualbox.org/virtualbox/rpm/el/virtualbox.repo`
