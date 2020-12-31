@@ -15,25 +15,29 @@
 * `sudo usermod -aG vboxusers $USER`
 * Rebuild Kernel modules
 * `sudo /usr/lib/virtualbox/vboxdrv.sh setup`
-* To start VBox from command line
+* To start VBox from command line - or launch from desktop UI
 * `VirtualBox`
 * Download and install extension pack - open in file browser and click the binary to install
 * `wget https://download.virtualbox.org/virtualbox/6.1.6/Oracle_VM_VirtualBox_Extension_Pack-6.1.6.vbox-extpack`
 
+***
 
+### Install Vagrant RH 8
 
-
-
-
-
-
-
-
-
-
+* Install latest version
+```
+VERSION="2.2.14"
+sudo dnf -y install https://releases.hashicorp.com/vagrant/${VERSION}/vagrant_${VERSION}_x86_64.rpm
+```
+* Verify
+```
+vagrant --version
+Vagrant 2.2.14
+```
 
 
 ***
 ### References
 * https://computingforgeeks.com/how-to-install-virtualbox-on-centos-rhel-8/
+* https://computingforgeeks.com/how-to-install-vagrant-on-centos-rhel-linux/
 
