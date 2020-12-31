@@ -8,8 +8,7 @@
 * Add EPEL Repo, if not already 
 * `sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm`
 * Install required build tools 
-* `sudo dnf -y install binutils kernel-devel kernel-headers libgomp`
-* `make patch gcc glibc-headers glibc-devel dkms`
+* `sudo dnf -y install binutils kernel-devel kernel-headers libgomp make patch gcc glibc-headers glibc-devel dkms`
 
 
 
