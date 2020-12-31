@@ -35,6 +35,9 @@ vagrant --version
 Vagrant 2.2.14
 ```
 
+***
+### TODO Installation for RH 6, with captured RPM's
+
 
 ***
 ### References
