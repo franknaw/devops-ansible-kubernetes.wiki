@@ -12,7 +12,7 @@ mkdir /data/db-01 /data/db-02 /data/db-03
 mkdir /data/config-01 /data/config-02 /data/config-03
 chmod 666 /data/db-* /data/config-*
 ```
-### TODO
+### TODO Finish
 
 
 ***
