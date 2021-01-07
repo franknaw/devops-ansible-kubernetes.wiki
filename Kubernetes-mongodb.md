@@ -42,3 +42,6 @@ spec:
 
 
 
+#### References
+* https://github.com/mongodb/mongodb-kubernetes-operator/blob/master/docs/deploy-configure.md
+* https://kubernetes.io/docs/concepts/security/controlling-access/
