@@ -1,21 +1,44 @@
 
+* Install custom resource definitions
+  * `kubectl create -f deploy/crds/mongodb.com_mongodb_crd.yaml`
+  * `kubectl get crd/mongodb.mongodb.com`
+```
+NAME                  CREATED AT
+mongodb.mongodb.com   2021-01-07T15:35:57Z
+```
+
 * Create namespace
+  * `kubectl create namespace mongodb`
+
+* Install the mongo operator
+  * kubectl create -f deploy/operator/ --namespace mongodb
+  * kubectl get pods --namespace mongodb
 ```
-kubectl create namespace mongodb
-git clone https://github.com/mongodb/mongodb-kubernetes-operator.git
-cd mongodb-kubernetes-operator
-kubectl create -f deploy/crds/mongodb.com_mongodb_crd.yaml
-kubectl create -f deploy/ --namespace mongodb
+NAME                                           READY   STATUS             RESTARTS   AGE
+mongodb-kubernetes-operator-7d557bcc95-slwcf   0/1     CrashLoopBackOff   35         174m
 ```
 
-```
-vagrant@k8s-master:~/mongodb-kubernetes-operator$
- kubectl create -f deploy/crds/mongodb.com_mongodb_crd.yaml
-Warning: apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; 
-use apiextensions.k8s.io/v1 CustomResourceDefinition customresourcedefinition.apiextensions.k8s.io/mongodb.mongodb.com created
-```
+* Upgrade the operator
+  * `kubectl apply -f deploy/crds/mongodb.com_mongodb_crd.yaml`
 
+* Deploy replica set
+  * `kubectl apply -f deploy/crds/mongodb.com_v1_mongodb_cr.yaml --namespace mongodb`
 ```
-kubectl create -f deploy/ --namespace mongodb
-error: unable to recognize "deploy/kustomization.yaml": no matches for kind "Kustomization" in version "kustomize.config.k8s.io/v1beta1"
+mongodb.mongodb.com/example-mongodb created
+secret/my-user-password created
 ```
+* Scale replica set
+```
+apiVersion: mongodb.com/v1
+kind: MongoDB
+metadata:
+  name: example-mongodb
+spec:
+  members: 5
+  type: ReplicaSet
+  version: "4.2.7"
+```
+  * `kubectl apply -f <use-above>.yaml --namespace mongodb`
+
+
+
