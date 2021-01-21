@@ -42,7 +42,7 @@ Vagrant 2.2.14
 ### Helper Commands
 
 * Manually run playbook on vagrant host. 
-* * `ansible-playbook --private-key=~/.vagrant.d/insecure_private_key -u vagrant -i .vagrant/provisioners/ansible/inventory/vagrant_ansible_inventory playbook.yml`
+  * `ansible-playbook --private-key=~/.vagrant.d/insecure_private_key -u vagrant -i .vagrant/provisioners/ansible/inventory/vagrant_ansible_inventory playbook.yml`
 
 
 ***
@@ -53,4 +53,5 @@ Vagrant 2.2.14
 ### References
 * https://computingforgeeks.com/how-to-install-virtualbox-on-centos-rhel-8/
 * https://computingforgeeks.com/how-to-install-vagrant-on-centos-rhel-linux/
+* https://docs.ansible.com/ansible/2.3/guide_vagrant.html
 
