@@ -42,6 +42,10 @@
   * `kubectl get pods`
 * Get a pod's YAML
   * `kubectl get pod my-pod -o yaml`
+* `https://192.168.50.10:6443/api/v1/namespaces/kube-public/configmaps/cluster-info?timeout=10s`
+* Get list of APIS
+  * `kubectl api-resources -o wide`
+
 
 ***
 
