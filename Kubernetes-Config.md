@@ -60,3 +60,4 @@ for kind in `kubectl api-resources | tail +2 | awk '{ print $1 }' | sort`; do ku
 * https://kubernetes.io/blog/2019/03/15/kubernetes-setup-using-ansible-and-vagrant/
 * https://docs.projectcalico.org/archive/v3.17/getting-started/kubernetes/quickstart
 * https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+* https://medium.com/google-cloud/kubernetes-101-pods-nodes-containers-and-clusters-c1509e409e16
