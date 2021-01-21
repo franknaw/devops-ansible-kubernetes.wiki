@@ -43,9 +43,9 @@
 * Get a pod's YAML
   * `kubectl get pod my-pod -o yaml`
 * `https://192.168.50.10:6443/api/v1/namespaces/kube-public/configmaps/cluster-info?timeout=10s`
-* Get list of APIS
+* Get list of API's
   * `kubectl api-resources -o wide`
-* Get list of sub APIS
+* Get list of sub API's
 ```
 for kind in `kubectl api-resources | tail +2 | awk '{ print $1 }' | sort`; do kubectl explain $kind ; done | grep -e "KIND:" -e  "VERSION:" | awk '{print $2}' | paste -sd' \n'
 ```
