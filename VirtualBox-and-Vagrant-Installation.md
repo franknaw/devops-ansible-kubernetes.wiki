@@ -37,6 +37,10 @@ vagrant --version
 Vagrant 2.2.14
 ```
 
+* Manually run playbook on vagrant host. 
+* * `ansible-playbook --private-key=~/.vagrant.d/insecure_private_key -u vagrant -i .vagrant/provisioners/ansible/inventory/vagrant_ansible_inventory playbook.yml`
+
+
 ***
 ### TODO Installation for RH 6, with captured RPM's
 
