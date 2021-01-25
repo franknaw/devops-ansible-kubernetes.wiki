@@ -9,7 +9,7 @@
 * Ensure dashboard runs on master and not any nodes.
 ```
 In my case.
-$ kubectl drain node-1 node-2 --ignore-daemonsets --delete-emptydir-data
+$ kubectl drain node-1 node-2 -n kubernetes-dashboard --ignore-daemonsets --delete-emptydir-data
 ```
 
 * Start proxy for access
