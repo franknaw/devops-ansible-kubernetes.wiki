@@ -2,9 +2,9 @@
 
 
 * Install dashboard
-  * `kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended.yaml`
+  * `kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.1.0/aio/deploy/recommended.yaml`
 * Update service with NodePort attribute. This provides a Service on each host IP address on a static port. 
-  * `wget https://raw.githubusercontent.com/kubernetes/dashboard/master/aio/deploy/recommended.yaml`
+  * `wget https://raw.githubusercontent.com/kubernetes/dashboard/v2.1.0/aio/deploy/recommended.yaml`
 * Rename downloaded file and edit to add "NodePort"
   * `mv recommended.yaml kubernetes-dashboard-deployment.yml`  
 ```
