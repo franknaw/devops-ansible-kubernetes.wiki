@@ -4,13 +4,42 @@
 * Install dashboard
   * `kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0/aio/deploy/recommended.yaml`
 
+* Create auth token
+  * `SA_NAME="kube-admin"`
+  * `kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep ${SA_NAME} | awk '{print $1}')`
+
+```
+Name:         ttl-controller-token-dfkhh
+Namespace:    kube-system
+Labels:       <none>
+Annotations:  kubernetes.io/service-account.name: ttl-controller
+              kubernetes.io/service-account.uid: cebacc75-6566-4e1f-9bc4-d9099fe8ac3a
+
+Type:  kubernetes.io/service-account-token
+
+Data
+====
+ca.crt:     1066 bytes
+namespace:  11 bytes
+token:      eyJhbGciOiJSUzI1NiIsImtpZCI6IktBNW5SblZhYnBZUFJNazcycmJ6bkhYc3JvQ0hvTDhyWkNUS0MzWFdDbmcifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJ0dGwtY29udHJvbGxlci10b2tlbi1kZmtoaCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJ0dGwtY29udHJvbGxlciIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6ImNlYmFjYzc1LTY1NjYtNGUxZi05YmM0LWQ5MDk5ZmU4YWMzYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDprdWJlLXN5c3RlbTp0dGwtY29udHJvbGxlciJ9.1OQVswBjBdu4L0Pmeuj0ggzUOtMbuxTZrzB0QmW9Bf7F4xjhb_874a2Vvvirb-7p79U_y_qK3Q168cA5zPhIDdLCy_SdeulwffP_JJGIfrSeSE0iYjXZYxQt72QMBxq4UFgbLvrjF5z6930ED4ZejS3VLUhofyZ1wwyfeM3pL9vupObD2smuEYQNAknWt7IwBryprFQE8oXQAxQLaaVG887Pb5IJFGcmqduh3-AK5WAdv0bmvtNd5cbBXNJHUVfKwANnUhI6rZzpUna86pXNUrQlGLgJHCY6eAxOwFwvbyGjL4v3eoWGWk7up8n4-yI9G6leTRgYQ9kOI7iQHqugGQ
+```
+
 * Check pods status
   * `kubectl get pods -o wide --all-namespaces`
-* Ensure dashboard runs on master and not any nodes.
+* Ensure dashboard runs on master and not any nodes. In My Case.
 ```
-In my case.
+$ kubectl get pods -o wide -n kubernetes-dashboard
+kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-wkgmp   1/1     Running   0          19s   192.168.1.2     node-1       <none>           <none>
+kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-rfxtw        1/1     Running   0          19s   192.168.2.2     node-2       <none>           <none>
+```
+```
 $ kubectl drain node-1 node-2 -n kubernetes-dashboard --ignore-daemonsets --delete-emptydir-data
+$ kubectl get pods -o wide -n kubernetes-dashboard
+kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-rwhlh   1/1     Running   0          43s   192.168.0.4     k8s-master   <none>           <none>
+kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Running   0          35s   192.168.0.5     k8s-master   <none>           <none>
+
 ```
+
 
 * Start proxy for access
   * `kubectl proxy`
