@@ -68,11 +68,11 @@ subjects:
   * `kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep ${SA_NAME} | awk '{print $1}')`
 
 ```
-Name:         ttl-controller-token-dfkhh
+Name:         kube-admin-token-gjqz6
 Namespace:    kube-system
 Labels:       <none>
-Annotations:  kubernetes.io/service-account.name: ttl-controller
-              kubernetes.io/service-account.uid: cebacc75-6566-4e1f-9bc4-d9099fe8ac3a
+Annotations:  kubernetes.io/service-account.name: kube-admin
+              kubernetes.io/service-account.uid: 5c7de451-88d6-444b-84b0-e60ce015a557
 
 Type:  kubernetes.io/service-account-token
 
@@ -80,7 +80,7 @@ Data
 ====
 ca.crt:     1066 bytes
 namespace:  11 bytes
-token:      eyJhbGciOiJSUzI1NiIsImtpZCI6IktBNW5SblZhYnBZUFJNazcycmJ6bkhYc3JvQ0hvTDhyWkNUS0MzWFdDbmcifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJ0dGwtY29udHJvbGxlci10b2tlbi1kZmtoaCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJ0dGwtY29udHJvbGxlciIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6ImNlYmFjYzc1LTY1NjYtNGUxZi05YmM0LWQ5MDk5ZmU4YWMzYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDprdWJlLXN5c3RlbTp0dGwtY29udHJvbGxlciJ9.1OQVswBjBdu4L0Pmeuj0ggzUOtMbuxTZrzB0QmW9Bf7F4xjhb_874a2Vvvirb-7p79U_y_qK3Q168cA5zPhIDdLCy_SdeulwffP_JJGIfrSeSE0iYjXZYxQt72QMBxq4UFgbLvrjF5z6930ED4ZejS3VLUhofyZ1wwyfeM3pL9vupObD2smuEYQNAknWt7IwBryprFQE8oXQAxQLaaVG887Pb5IJFGcmqduh3-AK5WAdv0bmvtNd5cbBXNJHUVfKwANnUhI6rZzpUna86pXNUrQlGLgJHCY6eAxOwFwvbyGjL4v3eoWGWk7up8n4-yI9G6leTRgYQ9kOI7iQHqugGQ
+token:      eyJhbGciOiJSUzI1NiIsImtpZCI6InBqOERnR0FaSVZoNi1PMS05OHBUbmdNVjA2amJXMTk3MXZuaWt1Z2VCVVUifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJrdWJlLWFkbWluLXRva2VuLWdqcXo2Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6Imt1YmUtYWRtaW4iLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiI1YzdkZTQ1MS04OGQ2LTQ0NGItODRiMC1lNjBjZTAxNWE1NTciLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06a3ViZS1hZG1pbiJ9.dvHefOZCNT400E-SaEpVoW03Nm6hrinhrihSmmKCEXMRBYv85nrc_a5lzDElB4HlzPBrgOd9K7za9o7YXScx2P2oFZ45BtaoHGV4eS1N5wDMBwojhYb-3NGIJR8bjY4GEDHTRqK9iIfCc5q8pCl1JVh9NYU3UWi-uk3LZWI9Cpa6wpuCpetRSTT-4OLHicpDS7y_mltLJdEelugEPG0CTxlY0m4CLhfvJNr8Ohm1-XEYEbam7RBMoaPvmy6gtPx0xFg6vvijLbrpfXnbwFTN1uMt9J3BUGLi5V9iI2ZSS9UP9grfaL6JCpuqP6qQhx7dvdj6ipD0YRz6L_5X7PQvAA
 ```
 * Show dashboard specs.
   * `kubectl get service -n kubernetes-dashboard | grep dashboard`
