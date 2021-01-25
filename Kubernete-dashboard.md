@@ -129,10 +129,11 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 * Authenticate using token from prior step.
 
 * Delete dashboard.
-  * `kubectl delete pods -n kubernetes-dashboard --all`
+  * `kubectl -n kubernetes-dashboard delete pod,svc --all`
 
 ***
 
 ### References
 * https://github.com/kubernetes/dashboard
 * https://www.liquidweb.com/kb/how-to-install-and-configure-the-kubernetes-dashboard/
+* https://kubernetes.io/docs/reference/kubectl/cheatsheet/
