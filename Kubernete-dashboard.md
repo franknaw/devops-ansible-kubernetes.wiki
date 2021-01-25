@@ -98,8 +98,9 @@ $ kubectl drain node-1 node-2 -n kubernetes-dashboard --ignore-daemonsets --dele
 $ kubectl get pods -o wide -n kubernetes-dashboard
 kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-rwhlh   1/1     Running   0          43s   192.168.0.4     k8s-master   <none>           <none>
 kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Running   0          35s   192.168.0.5     k8s-master   <none>           <none>
-
 ```
+* View logs
+  * `kubectl logs --namespace=kubernetes-dashboard kubernetes-dashboard-6898d7c576-kfg67`
 
 * Start proxy for access
   * `kubectl proxy`
