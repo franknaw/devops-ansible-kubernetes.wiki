@@ -100,7 +100,25 @@ kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-rwhlh   1/1     Runn
 kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Running   0          35s   192.168.0.5     k8s-master   <none>           <none>
 ```
 * View logs
-  * `kubectl logs --namespace=kubernetes-dashboard kubernetes-dashboard-6898d7c576-kfg67`
+  * `kubectl logs --namespace=kubernetes-dashboard kubernetes-dashboard-7448ffc97b-lkxq8`
+```
+2021/01/25 17:37:09 Starting overwatch
+2021/01/25 17:37:09 Using namespace: kubernetes-dashboard
+2021/01/25 17:37:09 Using in-cluster config to connect to apiserver
+2021/01/25 17:37:09 Using secret token for csrf signing
+2021/01/25 17:37:09 Initializing csrf token from kubernetes-dashboard-csrf secret
+2021/01/25 17:37:09 Empty token. Generating and storing in a secret kubernetes-dashboard-csrf
+2021/01/25 17:37:09 Successful initial request to the apiserver, version: v1.20.2
+2021/01/25 17:37:09 Generating JWE encryption key
+2021/01/25 17:37:09 New synchronizer has been registered: kubernetes-dashboard-key-holder-kubernetes-dashboard. Starting
+2021/01/25 17:37:09 Starting secret synchronizer for kubernetes-dashboard-key-holder in namespace kubernetes-dashboard
+2021/01/25 17:37:09 Initializing JWE encryption key from synchronized object
+2021/01/25 17:37:09 Creating in-cluster Sidecar client
+2021/01/25 17:37:09 Auto-generating certificates
+2021/01/25 17:37:09 Successful request to sidecar
+2021/01/25 17:37:09 Successfully created certificates
+2021/01/25 17:37:09 Serving securely on HTTPS port: 8443
+```
 
 * Start proxy for access
   * `kubectl proxy`
