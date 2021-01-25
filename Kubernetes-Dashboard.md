@@ -127,7 +127,7 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 * Open following URL in browser.
   * `http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/`
 * Authenticate using token from prior step.
-
+![Login Screen](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/kubernetes-setup/kubernetes-dashboard.png)
 
 * Delete dashboard.
   * `kubectl -n kubernetes-dashboard delete pod,svc --all`
