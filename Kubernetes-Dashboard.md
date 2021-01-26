@@ -94,6 +94,9 @@ $ kubectl get pods -o wide -n kubernetes-dashboard
 kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-wkgmp   1/1     Running   0          19s   192.168.1.2     node-1       <none>           <none>
 kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-rfxtw        1/1     Running   0          19s   192.168.2.2     node-2       <none>           <none>
 ```
+* The below step can be averted by stopping node scheduling.
+  * `kubectl cordon node-1 node-2` 
+
 ```
 $ kubectl drain node-1 node-2 -n kubernetes-dashboard --ignore-daemonsets --delete-emptydir-data
 $ kubectl get pods -o wide -n kubernetes-dashboard
