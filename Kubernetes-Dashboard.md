@@ -98,6 +98,7 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-rfxtw        1/1     Runn
   * `kubectl cordon node-1 node-2` 
 
 ```
+This is kept for reference.
 $ kubectl drain node-1 node-2 -n kubernetes-dashboard --ignore-daemonsets --delete-emptydir-data
 $ kubectl get pods -o wide -n kubernetes-dashboard
 kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-rwhlh   1/1     Running   0          43s   192.168.0.4     k8s-master   <none>           <none>
