@@ -1,3 +1,5 @@
+* Working
+
 
 * Install custom resource definitions
   * `kubectl create -f deploy/crds/mongodb.com_mongodb_crd.yaml`
