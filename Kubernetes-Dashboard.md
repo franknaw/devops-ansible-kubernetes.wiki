@@ -87,7 +87,8 @@ token:      eyJhbGciOiJSUzI1NiIsImtpZCI6InBqOERnR0FaSVZoNi1PMS05OHBUbmdNVjA2amJX
 
 * Check pods status
   * `kubectl get pods -o wide --all-namespaces`
-* Ensure dashboard runs on master and not any nodes. In My Case.
+
+* Ensure dashboard runs on master. In My Case.
 ```
 $ kubectl get pods -o wide -n kubernetes-dashboard
 kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-wkgmp   1/1     Running   0          19s   192.168.1.2     node-1       <none>           <none>
@@ -99,6 +100,10 @@ $ kubectl get pods -o wide -n kubernetes-dashboard
 kubernetes-dashboard   dashboard-metrics-scraper-79c5968bdc-rwhlh   1/1     Running   0          43s   192.168.0.4     k8s-master   <none>           <none>
 kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Running   0          35s   192.168.0.5     k8s-master   <none>           <none>
 ```
+* Resume "Node" scheduling
+  * `kubectl uncordon node-1 node-2`
+
+
 * View logs
   * `kubectl logs --namespace=kubernetes-dashboard kubernetes-dashboard-7448ffc97b-lkxq8`
 ```
@@ -119,9 +124,6 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 2021/01/25 17:37:09 Successfully created certificates
 2021/01/25 17:37:09 Serving securely on HTTPS port: 8443
 ```
-
-* Resume "Node" scheduling
-  * `kubectl uncordon node-1 node-2`
 
 * Start proxy for access
   * `kubectl proxy`
