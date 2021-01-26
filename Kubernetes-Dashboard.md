@@ -120,6 +120,9 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 2021/01/25 17:37:09 Serving securely on HTTPS port: 8443
 ```
 
+* Resume "Node" scheduling
+  * `kubectl uncordon node-1 node-2`
+
 * Start proxy for access
   * `kubectl proxy`
 * Create SSH tunnel to master for dashboard access.
@@ -129,7 +132,7 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 * Authenticate using token from prior step.
 ![Login Screen](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/kubernetes-setup/kubernetes-dashboard.png)
 
-* Delete dashboard.
+* Delete dashboard if desired
   * `kubectl -n kubernetes-dashboard delete pod,svc --all`
 
 ***
