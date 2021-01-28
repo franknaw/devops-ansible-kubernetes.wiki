@@ -94,7 +94,7 @@ persistentvolume/nfs-pv   2Gi        RWX            Retain           Bound    de
 * Test this with simple Nginx deployment
 ```
 cat > nfs-nginx.yaml << EOF
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
@@ -127,6 +127,9 @@ EOF
 * Create a test.html file in the Nginx pod
 * `sudo echo "<h1. Nginx NFS Working</h1>" > /usr/share/nginx/html/test.html` 
 
+* Cleanup
+  * `kubectl delete deploy nfs-nginx`
+  * `kubectl delete pvc nf-pvc`
 
 ***
 ### References
