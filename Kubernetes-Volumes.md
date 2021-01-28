@@ -91,6 +91,42 @@ persistentvolumeclaim/nfs-pvc   Bound    nfs-pv   2Gi        RWX            manu
 NAME                      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             STORAGECLASS   REASON   AGE
 persistentvolume/nfs-pv   2Gi        RWX            Retain           Bound    default/nfs-pvc   manual                  9m5s
 ```
+* Test this with simple Nginx deployment
+```
+cat > nfs-nginx.yaml << EOF
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  labels:
+    app: nginx
+  name: nfs-nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      volumes:
+      - name: nfs-test
+        persistentVolumeClaim:
+          claimName: nfs-pvc # same name of pvc that was created
+      containers:
+      - image: nginx
+        name: nginx
+        volumeMounts:
+        - name: nfs-test # name of volume should match claimName volume
+          mountPath: /usr/share/nginx/html # mount inside of contianer
+EOF
+```
+* `kubectl apply -f nfs-nginx.yaml`
+* `kubectl get po`
+* Create a test.html file in the Nginx pod
+* `sudo echo "<h1. Nginx NFS Working</h1>" > /usr/share/nginx/html/test.html` 
+
 
 ***
 ### References
