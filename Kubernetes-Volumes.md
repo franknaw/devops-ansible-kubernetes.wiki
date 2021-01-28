@@ -23,6 +23,7 @@
   firewall-cmd --reload
 ```
 * On kubernetes master
+  * To note: vagrant config needs to have public network on same subnet as host.  See [Vagrant File](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/Vagrantfile).
   * `showmount 192.168.1.160`
 ```
 Hosts on 192.168.1.160:
