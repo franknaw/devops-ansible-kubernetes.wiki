@@ -34,14 +34,30 @@ Hosts on 192.168.1.160:
 * Cleanup if desired
   * `sudo umount -l /data`
 
+***
 
-
-
-
-
-
-
-
+### Create an NFS persistence volume storage class
+* Create PersistentVolume
+```
+cat > nfs.yaml << EOF
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-pv
+  labels:
+    name: mynfs # name can be anything
+spec:
+  storageClassName: manual # same storage class as pvc
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    server: 192.168.1.160 # ip addres of nfs server
+    path: "/srv/nfs4/data" # path to directory
+EOF
+```
+* `kubectl apply -f nfs.yaml`
 
 
 
