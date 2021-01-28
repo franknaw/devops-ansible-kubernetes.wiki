@@ -58,8 +58,39 @@ spec:
 EOF
 ```
 * `kubectl apply -f nfs.yaml`
+* `kubectl get pv,pvc`
+```
+I0128 18:42:15.827424  130094 request.go:655] Throttling request took 1.16025738s, request: GET:https://192.168.50.10:6443/apis/node.k8s.io/v1?timeout=32s
+NAME                      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   REASON   AGE
+persistentvolume/nfs-pv   2Gi        RWX            Retain           Available           manual                  65s
+```
 
+### Create persistence volume claim file 
+```
+cat > nfs_pvc.yaml << EOF 
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-pvc
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteMany #  must be the same as PersistentVolume
+  resources:
+    requests:
+      storage: 1Gi
+EOF
+```
+* `kubectl apply -f nfs_pvc.yaml`
+* `kubectl get pvc,pv`
+```
+I0128 18:50:15.757200  133097 request.go:655] Throttling request took 1.154628944s, request: GET:https://192.168.50.10:6443/apis/policy/v1beta1?timeout=32s
+NAME                            STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+persistentvolumeclaim/nfs-pvc   Bound    nfs-pv   2Gi        RWX            manual         16s
 
+NAME                      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             STORAGECLASS   REASON   AGE
+persistentvolume/nfs-pv   2Gi        RWX            Retain           Bound    default/nfs-pvc   manual                  9m5s
+```
 
 ***
 ### References
