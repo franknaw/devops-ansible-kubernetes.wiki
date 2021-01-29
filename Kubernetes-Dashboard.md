@@ -141,6 +141,8 @@ kubernetes-dashboard   kubernetes-dashboard-7448ffc97b-lkxq8        1/1     Runn
 * Delete dashboard if desired
   * `kubectl -n kubernetes-dashboard delete pod,svc --all`
 
+### TODO: write Ansible playbook for Dashboard installation.
+
 ***
 
 ### References
