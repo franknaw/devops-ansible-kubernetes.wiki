@@ -138,4 +138,4 @@ EOF
 * https://computingforgeeks.com/install-and-configure-nfs-server-on-centos-rhel/
 * https://computingforgeeks.com/configure-nfs-client-on-centos-rhel/
 * https://medium.com/@myte/kubernetes-nfs-and-dynamic-nfs-provisioning-97e2afb8b4a9
-
+* https://www.vagrantup.com/docs/networking/public_network
