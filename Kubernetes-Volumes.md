@@ -24,7 +24,7 @@
 ```
 * On kubernetes master
   * To note: vagrant config needs to have public network on same subnet as NFS server.  See [Vagrant File](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/Vagrantfile).
-  * `showmount 192.168.1.160`
+  * `showmount -e 192.168.1.160`
 ```
 Hosts on 192.168.1.160:
 192.168.1.10
@@ -129,7 +129,7 @@ EOF
 
 * Cleanup
   * `kubectl delete deploy nfs-nginx`
-  * `kubectl delete pvc nf-pvc`
+  * `kubectl delete pvc nfs-pvc`
 
 ***
 ### References
@@ -139,3 +139,5 @@ EOF
 * https://computingforgeeks.com/configure-nfs-client-on-centos-rhel/
 * https://medium.com/@myte/kubernetes-nfs-and-dynamic-nfs-provisioning-97e2afb8b4a9
 * https://www.vagrantup.com/docs/networking/public_network
+* https://stackoverflow.com/questions/18528717/vagrant-shared-and-synced-folders
+* https://www.vagrantup.com/docs/synced-folders
