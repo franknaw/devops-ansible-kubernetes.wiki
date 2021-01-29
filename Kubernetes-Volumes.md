@@ -34,6 +34,14 @@ Hosts on 192.168.1.160:
 * Cleanup if desired
   * `sudo umount -l /data`
 
+* Alternatively, use Vagrant to configure NFS
+```
+    config.vm.synced_folder "/srv/nfs4/data", "/srv",
+      type: "nfs",
+      nfs_version: 4,
+      nfs_udp: false
+```
+ 
 ***
 
 ### Create an NFS persistence volume storage class
