@@ -34,7 +34,7 @@ Hosts on 192.168.1.160:
 * Cleanup if desired
   * `sudo umount -l /data`
 
-* Alternatively, use Vagrant to configure NFS on the cluster.
+* Alternatively, use Vagrant to configure NFS on the cluster.  See [Vagrant File](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/Vagrantfile)
 ```
     config.vm.synced_folder "/srv/nfs4/data", "/srv",
       type: "nfs",
