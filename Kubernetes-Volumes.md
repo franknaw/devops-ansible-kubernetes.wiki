@@ -24,7 +24,13 @@
 ```
 * On kubernetes master
   * To note: vagrant config needs to have public network on same subnet as NFS server.  See [Vagrant File](https://github.com/franknaw/devops-ansible-kubernetes/blob/master/kubernetes/Vagrantfile).
-  * `showmount -e 192.168.1.160`
+```
+    ## This is for network connectivity with host (DHCP)
+    ## This should prompt with option of available interfaces
+    config.vm.network "public_network"
+```
+  * `sudo showmount -e 192.168.1.160`
+  * `Export list for 192.168.1.160:/srv/nfs4/data 192.168.1.0/24,192.168.50.12,192.168.50.11,192.168.50.10`
 ```
 Hosts on 192.168.1.160:
 192.168.1.10
