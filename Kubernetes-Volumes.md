@@ -151,6 +151,7 @@ EOF
 * Cleanup
   * `kubectl delete deploy nfs-nginx`
   * `kubectl delete pvc nfs-pvc`
+  * `kubectl delete pv nfs-pv`
 
 ***
 ### References
