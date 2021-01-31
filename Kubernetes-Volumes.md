@@ -61,11 +61,12 @@ metadata:
   labels:
     name: mynfs # name can be anything
 spec:
-  storageClassName: manual # same storage class as pvc
+  #storageClassName: manual # same storage class as pvc
   capacity:
-    storage: 2Gi
+    storage: 1Gi
   accessModes:
     - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
   nfs:
     server: 192.168.1.160 # ip addres of nfs server
     path: "/srv/nfs4/data" # path to directory
@@ -87,7 +88,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: nfs-pvc
 spec:
-  storageClassName: manual
+  #storageClassName: manual
   accessModes:
     - ReadWriteMany #  must be the same as PersistentVolume
   resources:
