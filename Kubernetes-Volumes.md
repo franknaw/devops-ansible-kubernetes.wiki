@@ -61,7 +61,7 @@ metadata:
   labels:
     name: mynfs # name can be anything
 spec:
-  #storageClassName: manual # same storage class as pvc
+  storageClassName: manual # same storage class as pvc
   capacity:
     storage: 1Gi
   accessModes:
@@ -88,7 +88,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: nfs-pvc
 spec:
-  #storageClassName: manual
+  storageClassName: manual
   accessModes:
     - ReadWriteMany #  must be the same as PersistentVolume
   resources:
@@ -141,6 +141,12 @@ EOF
 * `kubectl get po`
 * Create a test.html file in the Nginx pod
 * `sudo echo "<h1. Nginx NFS Working</h1>" > /usr/share/nginx/html/test.html` 
+* `kubectl exec -it nfs-nginx-6cb55d48f7-q2bvd bash`
+  * `echo "<h1>Some Test</h1>" > /usr/share/nginx/html/test.html`
+* `kubectl expose deploy nfs-nginx --port 80 --type NodePort`
+* `kubectl get svc`
+  * `nfs-nginx    NodePort    10.102.226.40   <none>        80:32669/TCP`
+
 
 * Cleanup
   * `kubectl delete deploy nfs-nginx`
