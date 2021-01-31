@@ -152,6 +152,7 @@ EOF
   * `kubectl delete deploy nfs-nginx`
   * `kubectl delete pvc nfs-pvc`
   * `kubectl delete pv nfs-pv`
+* `kubectl get pods -o wide --all-namespaces`
 
 ***
 ### References
