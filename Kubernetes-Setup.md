@@ -50,9 +50,6 @@
 for kind in `kubectl api-resources | tail +2 | awk '{ print $1 }' | sort`; do kubectl explain $kind ; done | grep -e "KIND:" -e  "VERSION:" | awk '{print $2}' | paste -sd' \n'
 ```
 
-***
-
-#### TODO Provision Mongos and Web stacks.
 
 ***
 
