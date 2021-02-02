@@ -45,7 +45,7 @@ Hosts on 192.168.1.160:
     config.vm.synced_folder "/srv/nfs4/data", "/srv",
       type: "nfs",
       nfs_version: 4,
-      nfs_udp: false
+      linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
 ```
  
 ***
@@ -101,55 +101,13 @@ EOF
 ```
 I0128 18:50:15.757200  133097 request.go:655] Throttling request took 1.154628944s, request: GET:https://192.168.50.10:6443/apis/policy/v1beta1?timeout=32s
 NAME                            STATUS   VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   AGE
-persistentvolumeclaim/nfs-pvc   Bound    nfs-pv   2Gi        RWX            manual         16s
+persistentvolumeclaim/nfs-pvc   Bound    nfs-pv   1Gi        RWX            manual         16s
 
 NAME                      CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM             STORAGECLASS   REASON   AGE
-persistentvolume/nfs-pv   2Gi        RWX            Retain           Bound    default/nfs-pvc   manual                  9m5s
+persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    default/nfs-pvc   manual                  9m5s
 ```
-* Test this with simple Nginx deployment
-```
-cat > nfs-nginx.yaml << EOF
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels:
-    app: nginx
-  name: nfs-nginx
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      volumes:
-      - name: nfs-test
-        persistentVolumeClaim:
-          claimName: nfs-pvc # same name of pvc that was created
-      containers:
-      - image: nginx
-        name: nginx
-        volumeMounts:
-        - name: nfs-test # name of volume should match claimName volume
-          mountPath: /usr/share/nginx/html # mount inside of contianer
-EOF
-```
-* `kubectl apply -f nfs-nginx.yaml`
-* `kubectl get po`
-* Create a test.html file in the Nginx pod
-* `sudo echo "<h1. Nginx NFS Working</h1>" > /usr/share/nginx/html/test.html` 
-* `kubectl exec -it nfs-nginx-6cb55d48f7-q2bvd bash`
-  * `echo "<h1>Some Test</h1>" > /usr/share/nginx/html/test.html`
-* `kubectl expose deploy nfs-nginx --port 80 --type NodePort`
-* `kubectl get svc`
-  * `nfs-nginx    NodePort    10.102.226.40   <none>        80:32669/TCP`
-
 
 * Cleanup
-  * `kubectl delete deploy nfs-nginx`
   * `kubectl delete pvc nfs-pvc`
   * `kubectl delete pv nfs-pv`
 * `kubectl get pods -o wide --all-namespaces`
