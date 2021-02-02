@@ -1,4 +1,4 @@
-### PostgreSQL Install
+### PostgreSQL Setup
 
 
 
@@ -19,6 +19,7 @@ EOF
 ```
 * `kubectl apply -f postgres-configmap.yaml`
 
+***
 
 * Create Postgres install
 ```
@@ -60,6 +61,8 @@ EOF
 ```
 * `kubectl apply -f postgres.yaml`
 
+***
+
 * Create service
 ```
 cat > postgres-service.yaml << EOF
@@ -80,9 +83,18 @@ EOF
 ```
 * `kubectl apply -f postgres-service.yaml`
 
+***
+
 * Helper commands
   * `kubectl logs -f postgres-statefulset-0`
   * `kubectl describe svc`
+
+***
+* Clean up
+  * `kubectl delete configmap postgres-configuration`
+  * `kubectl delete statefulsets postgres`
+  * `kubectl delete svc postgres-service`
+
 
 
 
