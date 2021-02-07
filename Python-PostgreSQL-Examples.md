@@ -1,6 +1,6 @@
 ### Simple examples working with Python and Postgres
 
-#### Setup Environment
+#### Setup Environment (Centos 8)
 * Setup Python Postgres driver
   * `cd /usr/bin/`
   * `sudo ln -s pip3 pip`
