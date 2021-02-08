@@ -192,3 +192,4 @@ if __name__ == '__main__':
 #### References
 * https://www.w3schools.com/python/
 * https://www.tutorialspoint.com/postgresql/postgresql_python.htm
+* https://testdriven.io/blog/developing-a-single-page-app-with-flask-and-vuejs/
