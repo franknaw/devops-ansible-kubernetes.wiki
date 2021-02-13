@@ -35,6 +35,21 @@ kubectl create secret docker-registry regcred --docker-server=192.168.2.160 --do
 * Apply pod: `kubectl apply -f my-private-reg-pod.yaml`
 * Get status `kubectl describe pod private-reg`
 
+### Create image and push to repository
+* Image template "for my specif needs"
+```
+FROM centos:latest
+RUN yum -y update && yum -y upgrade
+RUN yum -y install java wget net-tools
+RUN java -version
+WORKDIR /opt/tomcat/webapps
+EXPOSE 8080
+CMD ["/opt/tomcat/bin/catalina.sh", "run"]
+```
+* Build image: `sudo podman build -t a2t-web -f Dockerfile.centos`
+* Tag image: `sudo podman tag localhost/a2t-web localhost:5000/a2t-web`
+
+
 
 
 ### References 
