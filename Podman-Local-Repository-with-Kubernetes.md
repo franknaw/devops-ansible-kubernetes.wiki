@@ -1,0 +1,41 @@
+### Setup local repository
+* `sudo mkdir -p /var/lib/registry`
+* `sudo podman run --privileged -d --name registry -p 5000:5000 -v /var/lib/registry:/var/lib/registry --restart=always registry:2`
+* `sudo vi /etc/containers/registries.conf`
+* In section `[registries.insecure]`
+* Change `registries = []` to `registries = ['localhost:5000']`
+* `sudo systemctl restart podman`
+
+
+### Enable Kubernetes access
+* Create a private registry pod
+* Get template from `wget -O my-private-reg-pod.yaml https://k8s.io/examples/pods/private-reg-pod.yaml`
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: private-reg
+spec:
+  containers:
+  - name: private-reg-container
+    image: hello-world:latest
+    ports:
+      - containerPort: 5000
+
+  imagePullSecrets:
+  - name: mySecretKey 
+```
+* Create secret key 
+```
+kubectl create secret docker-registry regcred --docker-server=192.168.2.160 --docker-username=userName --docker-password=thePass
+```
+* `kubectl get secret regcred --output=yaml > secrets.yml`
+* ``
+
+
+### References 
+* https://www.techrepublic.com/article/how-to-set-up-a-local-image-repository-with-podman/
+* https://thenewstack.io/tutorial-host-a-local-podman-image-registry/
+* https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+
+
