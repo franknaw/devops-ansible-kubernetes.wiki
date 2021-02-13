@@ -23,14 +23,18 @@ spec:
       - containerPort: 5000
 
   imagePullSecrets:
-  - name: mySecretKey 
+  - name: TheAuthKey # replace with "TheAuthKey" from results below 
 ```
 * Create secret key 
 ```
 kubectl create secret docker-registry regcred --docker-server=192.168.2.160 --docker-username=userName --docker-password=thePass
 ```
-* `kubectl get secret regcred --output=yaml > secrets.yml`
-* ``
+* Get the encoded secret
+  * `kubectl get secret regcred --output="jsonpath={.data.\.dockerconfigjson}" | base64 --decode`
+  * Output: `{"auths":{"192.168.2.160":{"username":"myUser","password":"myPass","auth":"TheAuthKey"}}`
+* Apply pod: `kubectl apply -f my-private-reg-pod.yaml`
+* Get status `kubectl describe pod private-reg`
+
 
 
 ### References 
