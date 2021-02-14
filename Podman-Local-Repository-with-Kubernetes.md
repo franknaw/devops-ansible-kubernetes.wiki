@@ -46,8 +46,8 @@ WORKDIR /opt/tomcat/webapps
 EXPOSE 8080
 CMD ["/opt/tomcat/bin/catalina.sh", "run"]
 ```
-* Build image: `sudo podman build -t a2t-web -f Dockerfile.centos`
-* Tag image: `sudo podman tag localhost/a2t-web localhost:5000/a2t-web`
+* Build image: `sudo podman build --format docker -t localhost:5000/web-tomcat8 -f Dockerfile.centos`
+* Push image to local repo: `podman push --creds=user:pass 497e66e0b856 localhost:5000/web-tomcat8:latest`
 
 
 
