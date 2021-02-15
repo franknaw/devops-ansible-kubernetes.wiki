@@ -116,9 +116,9 @@ persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    de
 ### Local Setup Notes
 * Mounts - on host machine
 ```
-mount --bind /home/data/tomcat-data/ /app-tomcat
-mount --bind /home/data/postgres-data/ /app-postgres
-mount --bind /home/data/mongo-data/ /app-mongo
+mount --bind /home/data/tomcat/ /app-tomcat
+mount --bind /home/data/postgres/ /app-postgres
+mount --bind /home/data/mongo/ /app-mongo
 ```
 
 * cat `etc/exports` - on host machine
@@ -130,9 +130,9 @@ mount --bind /home/data/mongo-data/ /app-mongo
 
 * cat `/etc/fstab` - on host machine
 ```
-/home/data/tomcat-data          /app-tomcat     none   bind   0   0
-/home/data/mongo-data           /app-mongo      none   bind   0   0
-/home/data/postgres-data        /app-postgres   none   bind   0   0
+/home/data/tomcat          /app-tomcat     none   bind   0   0
+/home/data/mongo           /app-mongo      none   bind   0   0
+/home/data/postgres        /app-postgres   none   bind   0   0
 ```
 
 * Setup for Kubernetes PersistentVolume - on host machine
