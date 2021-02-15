@@ -7,7 +7,7 @@
 * `sudo systemctl restart podman`
 
 ### Enable Kubernetes Docker access
-* This also captured in the node playbooks
+* This also captured in the node [Playbooks](https://github.com/franknaw/devops-ansible-kubernetes/tree/master/kubernetes/kubernetes-setup)
 * Edit/Create file `/etc/docker/daemon.json`
   * Add `{"insecure-registries": ["192.168.1.160:5000"]}` 
 * Edit file `/etc/default/docker`
