@@ -6,8 +6,16 @@
 * Change `registries = []` to `registries = ['localhost:5000']`
 * `sudo systemctl restart podman`
 
+### Enable Kubernetes Docker access
+* This also captured in the node playbooks
+* Edit/Create file `/etc/docker/daemon.json`
+  * Add `{"insecure-registries": ["192.168.1.160:5000"]}` 
+* Edit file `/etc/default/docker`
+  * Add `DOCKER_OPTS="--config-file=/etc/docker/daemon.json"`
+* Restart docker `sudo service docker restart`
+  * Check for new config `docker info`
 
-### Enable Kubernetes access
+### Test Kubernetes access
 * Create a private registry pod
 * Get template from `wget -O my-private-reg-pod.yaml https://k8s.io/examples/pods/private-reg-pod.yaml`
 ```
