@@ -116,45 +116,45 @@ persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    de
 ### Local Setup Notes - on host machine
 * Mounts
 ```
-mount --bind /home/data/tomcat-data/ /tomcat-data
-mount --bind /home/data/postgres-data/ /postgres-data
-mount --bind /home/data/mongo-data/ /mongo-data
+mount --bind /home/data/tomcat-data/ /app-tomcat
+mount --bind /home/data/postgres-data/ /app-postgres
+mount --bind /home/data/mongo-data/ /app-mongo
 ```
 
 * cat `etc/exports` - on host machine
 ```
-/tomcat-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
-/mongo-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
-/postgres-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+/app-tomcat         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+/app-mongo         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+/app-postgres         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
 ```
 
 * cat `/etc/fstab` - on host machine
 ```
-/home/data/tomcat-data          /tomcat-data     none   bind   0   0
-/home/data/mongo-data           /mongo-data      none   bind   0   0
-/home/data/postgres-data        /postgres-data   none   bind   0   0
+/home/data/tomcat-data          /app-tomcat     none   bind   0   0
+/home/data/mongo-data           /app-mongo      none   bind   0   0
+/home/data/postgres-data        /app-postgres   none   bind   0   0
 ```
 
 * Setup for Kubernetes PersistentVolume - on host machine
 ```
-mkdir /tomcat-data/data
-mkdir /mongo-data/data
-mkdir /postgres-data/data
+mkdir /app-tomcat/data
+mkdir /app-mongo/data
+mkdir /app-postgres/data
 ```
 
 * Vagrant config.
 ```
-    config.vm.synced_folder "/tomcat-data", "/tomcat-data",
+    config.vm.synced_folder "/app-tomcat", "/app-tomcat",
       type: "nfs",
       nfs_version: 4,
       nfs_udp: false,
       linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
-    config.vm.synced_folder "/postgres-data", "/postgres-data",
+    config.vm.synced_folder "/app-postgres", "/app-postgres",
       type: "nfs",
       nfs_version: 4,
       nfs_udp: false,
       linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
-    config.vm.synced_folder "/mongo-data", "/mongo-data",
+    config.vm.synced_folder "/app-mongo", "/app-mongo",
       type: "nfs",
       nfs_version: 4,
       nfs_udp: false,
@@ -166,9 +166,9 @@ mkdir /postgres-data/data
 
 * Tear down - on host machine.
 ```
-umount -l /tomcat-data
-umount -l /mongo-data
-umount -l /postgres-data
+umount -l /app-tomcat
+umount -l /app-mongo
+umount -l /app-postgres
 ```
 
 ***
