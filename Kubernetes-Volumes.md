@@ -112,7 +112,8 @@ persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    de
   * `kubectl delete pv nfs-pv`
 * `kubectl get pods -o wide --all-namespaces`
 
-### Local Setup Notes
+
+### Local Setup Notes - on host machine
 * Mounts
 ```
 mount --bind /home/data/tomcat-data/ /tomcat-data
@@ -120,14 +121,14 @@ mount --bind /home/data/postgres-data/ /postgres-data
 mount --bind /home/data/mongo-data/ /mongo-data
 ```
 
-* cat `etc/exports`
+* cat `etc/exports` - on host machine
 ```
 /tomcat-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
 /mongo-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
 /postgres-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
 ```
 
-* cat `/etc/fstab`
+* cat `/etc/fstab` - on host machine
 ```
 /home/data/tomcat-data          /tomcat-data     none   bind   0   0
 /home/data/mongo-data           /mongo-data      none   bind   0   0
