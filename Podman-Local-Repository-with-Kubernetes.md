@@ -25,7 +25,7 @@ spec:
   imagePullSecrets:
   - name: TheAuthKey # replace with "TheAuthKey" from results below 
 ```
-* Create secret key 
+* Create secret registry 
 ```
 kubectl create secret docker-registry regcred --docker-server=192.168.2.160 --docker-username=userName --docker-password=thePass
 ```
