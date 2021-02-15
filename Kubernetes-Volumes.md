@@ -113,8 +113,8 @@ persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    de
 * `kubectl get pods -o wide --all-namespaces`
 
 
-### Local Setup Notes - on host machine
-* Mounts
+### Local Setup Notes
+* Mounts - on host machine
 ```
 mount --bind /home/data/tomcat-data/ /app-tomcat
 mount --bind /home/data/postgres-data/ /app-postgres
