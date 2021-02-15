@@ -181,3 +181,4 @@ umount -l /postgres-data
 * https://www.vagrantup.com/docs/networking/public_network
 * https://stackoverflow.com/questions/18528717/vagrant-shared-and-synced-folders
 * https://www.vagrantup.com/docs/synced-folders
+* https://github.com/kubernetes/examples/tree/master/staging/volumes/nfs
