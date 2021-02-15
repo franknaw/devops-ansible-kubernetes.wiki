@@ -135,7 +135,7 @@ mount --bind /home/data/mongo/ /app-mongo
 /home/data/postgres        /app-postgres   none   bind   0   0
 ```
 
-* Setup for Kubernetes PersistentVolume - on host machine
+* Setup for Kubernetes PersistentVolume path- on host machine
 ```
 mkdir /app-tomcat/data
 mkdir /app-mongo/data
