@@ -112,6 +112,64 @@ persistentvolume/nfs-pv   1Gi        RWX            Retain           Bound    de
   * `kubectl delete pv nfs-pv`
 * `kubectl get pods -o wide --all-namespaces`
 
+### Local Setup Notes
+* Mounts
+```
+mount --bind /home/data/tomcat-data/ /tomcat-data
+mount --bind /home/data/postgres-data/ /postgres-data
+mount --bind /home/data/mongo-data/ /mongo-data
+```
+
+* cat `etc/exports`
+```
+/tomcat-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+/mongo-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+/postgres-data         192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,crossmnt,fsid=0)
+```
+
+* cat `/etc/fstab`
+```
+/home/data/tomcat-data          /tomcat-data     none   bind   0   0
+/home/data/mongo-data           /mongo-data      none   bind   0   0
+/home/data/postgres-data        /postgres-data   none   bind   0   0
+```
+
+* Setup for Kubernetes PersistentVolume - on host machine
+```
+mkdir /tomcat-data/data
+mkdir /mongo-data/data
+mkdir /postgres-data/data
+```
+
+* Vagrant config.
+```
+    config.vm.synced_folder "/tomcat-data", "/tomcat-data",
+      type: "nfs",
+      nfs_version: 4,
+      nfs_udp: false,
+      linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
+    config.vm.synced_folder "/postgres-data", "/postgres-data",
+      type: "nfs",
+      nfs_version: 4,
+      nfs_udp: false,
+      linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
+    config.vm.synced_folder "/mongo-data", "/mongo-data",
+      type: "nfs",
+      nfs_version: 4,
+      nfs_udp: false,
+      linux__nfs_options: ['rw','no_subtree_check','all_squash','async']
+```
+
+* Notes: This was for testing.  It seemed the nfs mounts on Kubernetes PV had issues with shared mount prefix's.
+
+
+* Tear down - on host machine.
+```
+umount -l /tomcat-data
+umount -l /mongo-data
+umount -l /postgres-data
+```
+
 ***
 ### References
 * https://linuxize.com/post/how-to-install-and-configure-an-nfs-server-on-centos-8/
