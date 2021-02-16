@@ -65,5 +65,6 @@ CMD ["/opt/tomcat/bin/catalina.sh", "run"]
 * https://thenewstack.io/tutorial-host-a-local-podman-image-registry/
 * https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 * https://www.mankier.com/package/podman
+* https://www.middlewareinventory.com/blog/docker-tomcat-example-dockerfile-sample/
 
 
