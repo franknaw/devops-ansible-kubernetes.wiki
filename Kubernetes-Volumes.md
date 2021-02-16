@@ -182,3 +182,4 @@ umount -l /app-postgres
 * https://stackoverflow.com/questions/18528717/vagrant-shared-and-synced-folders
 * https://www.vagrantup.com/docs/synced-folders
 * https://github.com/kubernetes/examples/tree/master/staging/volumes/nfs
+* https://docs.openshift.com/enterprise/3.2/install_config/storage_examples/shared_storage.html
