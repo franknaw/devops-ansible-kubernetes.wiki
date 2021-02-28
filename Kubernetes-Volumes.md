@@ -170,7 +170,7 @@ umount -l /app-tomcat
 umount -l /app-mongo
 umount -l /app-postgres
 ```
-* Note: to get mongo NFS to work.
+* Note: to get mongo NFS to work.  Also to note, mongo does not recommend the use of NFS, works best with XFS.
   * `mount -t nfs -o vers=3,proto=tcp,nolock,sync,noatime,bg 192.168.1.160:/app-mongo /mnt/nfs/`
 
 ***
