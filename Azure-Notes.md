@@ -212,6 +212,7 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 ```
 * https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_list
 * https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-cli
+* https://docs.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-portal
 
 ***
 
