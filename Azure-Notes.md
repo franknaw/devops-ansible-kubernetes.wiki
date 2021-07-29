@@ -14,6 +14,14 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azu
 * * az login --use-device-code
 
 ***
+#### zoom work
+* xdg-mime default Zoom.desktop x-scheme-handler/zoommtg
+* xdg-mime query default x-scheme-handler/zoommtg
+* xdg-settings get default-url-scheme-handler zoommtg
+* 
+* https://man.archlinux.org/man/xdg-settings.1
+
+***
 
 #### Install Terraform
 * sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
