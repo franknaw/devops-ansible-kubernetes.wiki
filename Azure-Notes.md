@@ -41,6 +41,8 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azu
 
 ```
 
+***
+
 ```
 az storage account create \
     --name vhdsuploads \
@@ -134,9 +136,11 @@ az storage account create \
   "tags": {},
   "type": "Microsoft.Storage/storageAccounts"
 }
+```
 
 * https://docs.microsoft.com/en-us/rest/api/storagerp/srp_sku_types
 * https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_create```
+***
 
 ```
 az ad signed-in-user show --query objectId -o tsv | az role assignment create \
@@ -161,16 +165,52 @@ az ad signed-in-user show --query objectId -o tsv | az role assignment create \
 ```
 
 * https://docs.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest
+***
 
 ```
 az storage container create \
     --account-name vhdsuploads \
     --name vhd \
-    --auth-mode login
+    --auth-mode login \
+    --public-access off
+
 ```
+* https://docs.microsoft.com/en-us/cli/azure/storage/container?view=azure-cli-latest#az_storage_container_create
+* https://docs.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-portal
 
 ***
+```
+az storage blob upload \
+    --account-name vhdsuploads \
+    --container-name vhd \
+    --name test \
+    --file vhd-test.txt \
+    --auth-mode login
 
+Finished[#############################################################]  100.0000%
+{
+  "etag": "\"0x8D952BA8D000066\"",
+  "lastModified": "2021-07-29T17:59:03+00:00"
+}
+
+```
+***
+
+```
+az storage blob list \
+    --account-name vhdsuploads \
+    --container-name vhd \
+    --output table \
+    --auth-mode login
+
+Name    Blob Type    Blob Tier    Length    Content Type    Last Modified              Snapshot
+------  -----------  -----------  --------  --------------  -------------------------  ----------
+test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+00:00
+
+```
+
+
+***
 
 #### Install Terraform
 * sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
