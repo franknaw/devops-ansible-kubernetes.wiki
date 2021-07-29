@@ -40,6 +40,7 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azu
 }
 
 ```
+* https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-cli
 
 ***
 
