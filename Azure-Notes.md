@@ -195,6 +195,7 @@ Finished[#############################################################]  100.000
 }
 
 ```
+* https://docs.microsoft.com/en-us/cli/azure/storage/blob?view=azure-cli-latest#az_storage_blob_upload
 ***
 
 ```
@@ -209,7 +210,8 @@ Name    Blob Type    Blob Tier    Length    Content Type    Last Modified       
 test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+00:00
 
 ```
-
+* https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_list
+* https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-cli
 
 ***
 
