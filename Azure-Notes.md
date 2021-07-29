@@ -144,7 +144,7 @@ az ad signed-in-user show --query objectId -o tsv | az role assignment create \
     --assignee @- \
     --scope "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/migration/providers/Microsoft.Storage/storageAccounts/vhdsuploads"
 
-
+{
   "canDelegate": null,
   "condition": null,
   "conditionVersion": null,
@@ -159,6 +159,7 @@ az ad signed-in-user show --query objectId -o tsv | az role assignment create \
   "type": "Microsoft.Authorization/roleAssignments"
 }
 ```
+
 * https://docs.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest
 
 ```
