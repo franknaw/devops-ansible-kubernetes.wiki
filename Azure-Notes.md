@@ -10,4 +10,17 @@ gpgcheck=1
 gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azure-cli.repo'
 ```
 * sudo yum install azure-cli
-* az login
+* To skip browser
+* * az login --use-device-code
+
+***
+
+#### Install Terraform
+* sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+* sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/1.0.3/hashicorp.repo
+* sudo dnf repolist
+```
+hashicorp                                                               Hashicorp Stable - x86_64
+```
+
+
