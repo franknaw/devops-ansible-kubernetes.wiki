@@ -46,8 +46,11 @@ az storage account create \
     --name vhdsuploads \
     --resource-group migration \
     --location "East US" \
-    --sku Standard_ZRS \
-    --encryption-services blob
+    --sku Standard_LRS \
+    --encryption-services blob \
+    --allow-blob-public-access false \
+    --access-tier cool
+
 
 {
   "accessTier": "Hot",
@@ -132,17 +135,36 @@ az storage account create \
   "type": "Microsoft.Storage/storageAccounts"
 }
 
-```
+* https://docs.microsoft.com/en-us/rest/api/storagerp/srp_sku_types
+* https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_create```
 
 ```
 az ad signed-in-user show --query objectId -o tsv | az role assignment create \
     --role "Storage Blob Data Contributor" \
     --assignee @- \
-    --scope "/subscriptions/Development/resourceGroups/migration/providers/Microsoft.Storage/storageAccounts/vhduploads"
+    --scope "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/migration/providers/Microsoft.Storage/storageAccounts/vhdsuploads"
 
+
+  "canDelegate": null,
+  "condition": null,
+  "conditionVersion": null,
+  "description": null,
+  "id": "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/migration/providers/Microsoft.Storage/storageAccounts/vhdsuploads/providers/Microsoft.Authorization/roleAssignments/29ed7da1-fc46-4cf0-8f1e-bf76fa27374c",
+  "name": "29ed7da1-fc46-4cf0-8f1e-bf76fa27374c",
+  "principalId": "80cfa147-43c9-40d3-b1eb-be1641938506",
+  "principalType": "User",
+  "resourceGroup": "migration",
+  "roleDefinitionId": "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/providers/Microsoft.Authorization/roleDefinitions/ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+  "scope": "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/migration/providers/Microsoft.Storage/storageAccounts/vhdsuploads",
+  "type": "Microsoft.Authorization/roleAssignments"
+}
+```
+* https://docs.microsoft.com/en-us/cli/azure/role/assignment?view=azure-cli-latest
+
+```
 az storage container create \
-    --account-name <storage-account> \
-    --name <container> \
+    --account-name vhdsuploads \
+    --name vhd \
     --auth-mode login
 ```
 
