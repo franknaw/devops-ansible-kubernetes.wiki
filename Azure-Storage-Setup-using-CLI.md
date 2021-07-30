@@ -1,6 +1,6 @@
 ### Azure Storage Setup using CLI
 
-Todo: Provide screenshots of corresponding Azure console. 
+Todo: Provide screenshots of corresponding Azure consoles. 
 
 #### Install Azure CLI CentOS 8
 * sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
