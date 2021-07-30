@@ -11,9 +11,8 @@ enabled=1
 gpgcheck=1
 gpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/azure-cli.repo'
 ```
-* sudo yum install azure-cli
-* To skip browser
-* * az login --use-device-code
+* `sudo yum install azure-cli`
+* `az login --use-device-code`
 
 ***
 
