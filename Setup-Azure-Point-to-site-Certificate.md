@@ -1,4 +1,4 @@
-### Azure Point-to-site Configuration with Certificates
+### Azure Point-to-site Certificate Configuration
 
 This document shows how to setup root and client certificates for connecting to an Azure VPN.  The actual setting up of the "Virtual Network Gateway" will be outlined in a later document.  This document will show how to generate both root and client certificates and connect from Windows, Mac and Linux clients.
 
