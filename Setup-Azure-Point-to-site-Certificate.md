@@ -48,7 +48,7 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 * For greater detail see https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site
 
 #### Using OpenSSL to generate a self-signed Root and Client certificate.
-
+* TODO
 
 #### Connecting to the Azure VPN from Windows
 * From the Azure "Point-to-site" configuration click "Download VPN Client" save zip file and extract
