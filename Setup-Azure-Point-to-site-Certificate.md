@@ -9,6 +9,8 @@ This document shows how to setup root and client certificates for connecting to 
 #### Using OpenSSL to generate a self-signed Root and Client certificate.
 
 
+#### Configuring Point-to-Site Root Certificate
+
 #### Connecting to the Azure VPN from Windows
 
 #### Connecting to the Azure VPN from Linux
