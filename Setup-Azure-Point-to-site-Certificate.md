@@ -50,7 +50,7 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 #### Using OpenSSL to generate a self-signed Root and Client certificate.
 * TODO
 
-#### Connecting to the Azure VPN from Windows
+#### Connecting to the Azure VPN from Windows using client certificate
 * From the Azure "Point-to-site" configuration click "Download VPN Client" save zip file and extract
 * With the zip file extracted, navigate to the "WindowsAmd64" directory and install "VpnClientSetupAmd64.exe"
 * This installer will install the Azure VPN Hub
@@ -58,9 +58,9 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 * * Click "Connect", this will automatically connect you to the Azure VPN Gateway.
 
 
-#### Connecting to the Azure VPN from Linux
+#### Connecting to the Azure VPN from Linux using client certificate
 
-#### Connecting to the Azure VPN from MAC
+#### Connecting to the Azure VPN from MAC using client certificate
   
 
 #### References: 
