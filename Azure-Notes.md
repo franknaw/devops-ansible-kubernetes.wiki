@@ -18,3 +18,9 @@ hashicorp                                                               Hashicor
 ```
 
 
+* https://scrafto.medium.com/connecting-to-azure-vpn-from-mac-19e275facb20
+* https://blog.nigelsim.org/2019-09-21-azure-point-to-site-vpn-on-linux/
+* https://github.com/MicrosoftDocs/azure-docs/blob/master/articles/vpn-gateway/vpn-gateway-howto-point-to-site-resource-manager-portal.md
+* https://docs.microsoft.com/en-us/azure/storage/files/storage-files-configure-p2s-vpn-linux
+* https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-openvpn-clients
+* https://serverfault.com/questions/840920/how-connect-a-linux-box-to-an-azure-point-to-site-gateway
