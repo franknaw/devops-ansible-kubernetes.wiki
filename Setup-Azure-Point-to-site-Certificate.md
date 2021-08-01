@@ -60,9 +60,9 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 
 #### Connecting to the Azure VPN from Linux with openvpn using client certificate downloaded from Azure VPN Gateway
 * Extract the private key from the vpn cert using openssl
-* * `openssl pkcs12 -in thecertfile.pfx -nocerts -out key.pem -nodes`
+* * `openssl pkcs12 -in theCertFile.pfx -nocerts -out privateKey.pem -nodes`
 * Extract the client cert from the vpn cert using openssl
-* * `openssl pkcs12 -in thecertfile.pfx -nokeys -out cert.pem`
+* * `openssl pkcs12 -in theCertFfile.pfx -nokeys -out clientCcert.pem`
 * Look for directory "openvpn" contained in the zip file and copy and paste above generated cert files in the vpnconfig.ovpn file.
 
 #### Connecting to the Azure VPN from MAC using client certificate
