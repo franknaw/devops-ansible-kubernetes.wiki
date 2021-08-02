@@ -34,7 +34,9 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 
 #### Export the root certificate public key and add the key to the Azure VPN Gateway
 * Open Windows Cert Manager and export the root certificate `vpnRootCert`
-* * Via the dialog, check no to not export the private key
+* * Via the Cert Manager window dialog
+* * Right-click on the root certificate, click "all tasks"->"export"
+* * Check "No, do not export the private key"
 * * Select "Base-64" encoded and save
 * * Open the exported root certificate (.cer) and copy the encoded text
 * * Via the Azure "Point-to-site" configuration paste the encoded text under "root certificates" section and save.
@@ -50,7 +52,7 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 #### Using OpenSSL to generate a self-signed Root and Client certificate.
 * TODO
 
-#### Connecting to the Azure VPN from Windows using client certificate downloaded from Azure VPN Gateway
+#### Connecting to the Azure VPN from Windows
 * From the Azure "Point-to-site" configuration click "Download VPN Client" save zip file and extract
 * With the zip file extracted, navigate to the "WindowsAmd64" directory and install "VpnClientSetupAmd64.exe"
 * This installer will install the Azure VPN Hub
@@ -58,14 +60,15 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 * * Click "Connect", this will automatically connect you to the Azure VPN Gateway.
 
 
-#### Connecting to the Azure VPN from Linux with openvpn using client certificate downloaded from Azure VPN Gateway
+#### Connecting to the Azure VPN from Linux (RHEL) with openvpn
 * Extract the private key from the vpn cert using openssl
 * * `openssl pkcs12 -in theCertFile.pfx -nocerts -out privateKey.pem -nodes`
 * Extract the client cert from the vpn cert using openssl
 * * `openssl pkcs12 -in theCertFfile.pfx -nokeys -out clientCcert.pem`
 * Look for directory "openvpn" contained in the zip file and copy and paste above generated cert files in the vpnconfig.ovpn file.
+* TODO
 
-#### Connecting to the Azure VPN from MAC using client certificate
+#### Connecting to the Azure VPN from MAC
   
 
 #### References: 
