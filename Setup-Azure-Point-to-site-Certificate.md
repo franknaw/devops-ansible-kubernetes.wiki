@@ -43,9 +43,11 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
  
 #### Export the client certificate
 * Open Windows Cert Manager and export the root certificate `vpnRootCert`
-* * Via the dialog, check yes to export the private key
+* * Via the Cert Manager window dialog
+* * Right-click on the root certificate, click "all tasks"->"export"
+* * Check "Yes, export the private key"
 * * Export as "Personal Information Exchange" (.PFX)  
-* * Enter password and save
+* * Enter a password and save
 
 * For greater detail see https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site
 
@@ -54,21 +56,26 @@ $cert = Get-ChildItem -Path "Cert:\CurrentUser\My\92E2A4C70B935DB6261641D8FF1576
 
 #### Connecting to the Azure VPN from Windows
 * From the Azure "Point-to-site" configuration click "Download VPN Client" save zip file and extract
-* With the zip file extracted, navigate to the "WindowsAmd64" directory and install "VpnClientSetupAmd64.exe"
-* This installer will install the Azure VPN Hub
-* * This will be located in Windows VPN settings.
-* * Click "Connect", this will automatically connect you to the Azure VPN Gateway.
+* With the zip file extracted.
+* * Navigate to the "WindowsAmd64" directory and install "VpnClientSetupAmd64.exe"
+* * From the installer dialog click "More info", this will display a "Run anyway" button.  Click and follow installation. 
+* * This will install the Azure VPN Hub and will be located in "Network Settings"
+* Install provided Client Certificate.
+* * Double click on the provided (.pfx) file.  In this case named vpnClientCert2.pfx
+* * Enter provided password and follow default installation prompts
+* * In Network Settings under "VPN" locate the "Hub" icon and click "Connect", this will automatically connect you to the Azure VPN Gateway.
 
 
-#### Connecting to the Azure VPN from Linux (RHEL) with openvpn
+#### Connecting to the Azure VPN from Linux (RHEL) with Open VPN
 * Extract the private key from the vpn cert using openssl
 * * `openssl pkcs12 -in theCertFile.pfx -nocerts -out privateKey.pem -nodes`
 * Extract the client cert from the vpn cert using openssl
 * * `openssl pkcs12 -in theCertFfile.pfx -nokeys -out clientCcert.pem`
 * Look for directory "openvpn" contained in the zip file and copy and paste above generated cert files in the vpnconfig.ovpn file.
-* TODO
+* TODO: Finish
 
 #### Connecting to the Azure VPN from MAC
+* TODO: Finish
   
 
 #### References: 
