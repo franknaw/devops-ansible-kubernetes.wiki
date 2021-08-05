@@ -10,7 +10,9 @@
 * In Azure "peer-to-peer transitive routing describes network traffic between two virtual networks that are routed through an intermediate virtual network with a router
 * For example VNet1 has peered with the VNet2 network, and VNet2 has peered with VNet3, but VNet1 and VNet3 are not connected.  For network traffic to get from VNat1 to VNet3, it would have to go through the VNet2 network.  This action is known as transitive routing.
 
-
+#### Testing Network Connectivity via powershell
+* Test-NetConnection -ComputerName 172.16.4.4 -InformationLevel Detailed -DiagnoseRouting
+* Test-NetConnection -ComputerName 172.16.4.4 -InformationLevel Detailed
 
 
 
