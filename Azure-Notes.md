@@ -2,7 +2,6 @@
 #### Azure VNet Peering
 * Setup peering from Hub Vnet to LMS Vnet
 * Selected "Use this virtual networks gateway or route server"
-
 * Setup peering from LMS Vnet to Hub Vnet
 * Selected "Use the remote virtual networks gateway or route service"
 
