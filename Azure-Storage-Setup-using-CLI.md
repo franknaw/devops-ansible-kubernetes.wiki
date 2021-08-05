@@ -227,7 +227,7 @@ az storage blob upload \
     --container-name vhd \
     --name test2 \
     --file vhd-test2.txt \
-    --sas-token <token>
+    --sas-token "<token>"
 
 Results:
 Finished[#############################################################]  100.0000%
