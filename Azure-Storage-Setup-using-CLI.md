@@ -240,8 +240,8 @@ Finished[#############################################################]  100.000
 
 ```
 az storage account revoke-delegation-keys \
-    --name vhd \
-    --resource-group <resource-group>
+    --name vhdsuploads \
+    --resource-group migration
 ```
 
 ***
