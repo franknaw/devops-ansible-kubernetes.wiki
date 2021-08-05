@@ -216,6 +216,7 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 #### Authorize Blob Container with a SAS Token
 * From the container settings select "Shared Access Tokens"
 * * From the "Shared Access Tokens" console select
+* * * Signing method: "Account Key"
 * * * Permissions: read, write, list
 * * * Set start and expiry date
 * * * Click "Generate SAS token and URL"
