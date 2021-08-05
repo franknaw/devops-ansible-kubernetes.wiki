@@ -225,8 +225,15 @@ az storage blob upload \
     --account-name vhdsuploads \
     --container-name vhd \
     --name test \
-    --file vhd-test.txt \
+    --file vhd-test2.txt \
     --sas-token <token>
+
+Results:
+Finished[#############################################################]  100.0000%
+{
+  "etag": "\"0x8D95838995D3718\"",
+  "lastModified": "2021-08-05T17:43:56+00:00"
+}
 ````
 
 ***
