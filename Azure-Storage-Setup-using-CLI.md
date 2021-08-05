@@ -217,7 +217,7 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 * From the container settings select "Shared Access Tokens"
 * * From the "Shared Access Tokens" console select
 * * * Signing method: "Account Key"
-* * * Permissions: read, write, list
+* * * Permissions: "read, write, list"
 * * * Set start and expiry date
 * * * Click "Generate SAS token and URL"
 * * * Copy and use the "Blob SAS Token" via CLI
@@ -225,7 +225,7 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 az storage blob upload \
     --account-name vhdsuploads \
     --container-name vhd \
-    --name test \
+    --name test2 \
     --file vhd-test2.txt \
     --sas-token <token>
 
@@ -236,6 +236,13 @@ Finished[#############################################################]  100.000
   "lastModified": "2021-08-05T17:43:56+00:00"
 }
 ````
+#### Revoke SAS Token
+
+```
+az storage account revoke-delegation-keys \
+    --name vhd \
+    --resource-group <resource-group>
+```
 
 ***
 
