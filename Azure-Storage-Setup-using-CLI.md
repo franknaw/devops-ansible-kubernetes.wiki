@@ -211,7 +211,27 @@ Name    Blob Type    Blob Tier    Length    Content Type    Last Modified       
 test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+00:00
 
 ```
+***
+
+#### Authorize Blob Container with a SAS Token
+* From the container settings select "Shared Access Tokens"
+* * From the "Shared Access Tokens" console select
+* * * Permissions: read, write, list
+* * * Set start and expiry date
+* * * Click "Generate SAS token and URL"
+* * * Copy and use the "Blob SAS Token" via CLI
+````
+az storage blob upload \
+    --account-name vhdsuploads \
+    --container-name vhd \
+    --name test \
+    --file vhd-test.txt \
+    --sas-token <token>
+````
+
+***
+
 * https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_list
 * https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-cli
 * https://docs.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-portal
-
+* https://docs.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-cli
