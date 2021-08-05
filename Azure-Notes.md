@@ -49,7 +49,7 @@ hashicorp                                                               Hashicor
 * https://blog.nigelsim.org/2019-09-21-azure-point-to-site-vpn-on-linux/
 * https://wiki.cac.washington.edu/display/infra/Extracting+Certificate+and+Private+Key+Files+from+a+.pfx+File
 * https://charbelnemnom.com/use-azure-vpn-gateway-to-route-traffic-between-spoke-networks/
-
+* https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-point-to-site-rm-ps
 
 
 
