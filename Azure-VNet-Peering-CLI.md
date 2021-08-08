@@ -23,6 +23,10 @@ az network vnet peering create \
   --allow-vnet-access \
   --allow-forwarded-traffic
 
+
+7b1c8b61-3126-4a09-bd1f-75a324f05bde
+
+b0f019f4-10cd-4344-a744-db53ca2b95e9
 ``` 
 
 
