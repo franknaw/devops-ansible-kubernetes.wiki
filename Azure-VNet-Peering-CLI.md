@@ -4,11 +4,24 @@
 az network vnet peering create \
   --subscription "Network Hub" \
   --resource-group "DMZ" \
-  --vnet-name "Hub_LMS_Staging" \
-  --allow-gateway-transit true \
+  --name "Hub_LMS_Staging" \
+  --vnet-name "Hub" \
+  --allow-gateway-transit \
   --remote-vnet "LMS" \
-  --use-remote-gateways true
+  --use-remote-gateways \
+  --allow-vnet-access \
+  --allow-forwarded-traffic
 
+
+az network vnet peering create \
+  --subscription "Network Hub" \
+  --resource-group "DMZ" \
+  --name "Hub_LMS_Staging" \
+  --vnet-name "Hub" \
+  --allow-gateway-transit \
+  --remote-vnet "LMS" \
+  --allow-vnet-access \
+  --allow-forwarded-traffic
 
 ``` 
 
