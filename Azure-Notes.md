@@ -1,3 +1,89 @@
+#### Azure Container CLI
+* az container list --resource-group Development --subscription Development
+```
+[
+  {
+    "containers": [
+      {
+        "command": null,
+        "environmentVariables": [
+          {
+            "name": "MOODLE_DOCKER_DB",
+            "secureValue": null,
+            "value": "'pgsql'"
+          }
+        ],
+        "image": "lmscontainerregistry6.azurecr.io/moodle-app:v1.3",
+        "instanceView": null,
+        "livenessProbe": null,
+        "name": "lmscontainer",
+        "ports": [
+          {
+            "port": 80,
+            "protocol": "TCP"
+          },
+          {
+            "port": 443,
+            "protocol": "TCP"
+          }
+        ],
+        "readinessProbe": null,
+        "resources": {
+          "limits": null,
+          "requests": {
+            "cpu": 2.0,
+            "gpu": null,
+            "memoryInGb": 8.0
+          }
+        },
+        "volumeMounts": null
+      }
+    ],
+    "diagnostics": null,
+    "dnsConfig": null,
+    "id": "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/Development/providers/Microsoft.ContainerInstance/containerGroups/lmscontainer",
+    "identity": null,
+    "imageRegistryCredentials": [
+      {
+        "password": null,
+        "server": "lmscontainerregistry6.azurecr.io",
+        "username": "lmscontainerregistry6"
+      }
+    ],
+    "instanceView": null,
+    "ipAddress": {
+      "dnsNameLabel": null,
+      "fqdn": null,
+      "ip": "172.16.6.4",
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "TCP"
+        },
+        {
+          "port": 443,
+          "protocol": "TCP"
+        }
+      ],
+      "type": "Private"
+    },
+    "location": "eastus",
+    "name": "lmscontainer",
+    "networkProfile": {
+      "id": "/subscriptions/b0f019f4-10cd-4344-a744-db53ca2b95e9/resourceGroups/Development/providers/Microsoft.Network/networkProfiles/lmscontainer-networkProfile",
+      "resourceGroup": "Development"
+    },
+    "osType": "Linux",
+    "provisioningState": "Succeeded",
+    "resourceGroup": "Development",
+    "restartPolicy": "OnFailure",
+    "tags": {},
+    "type": "Microsoft.ContainerInstance/containerGroups",
+    "volumes": null
+  }
+]
+```
+
 
 #### Azure VNet Peering
 * Setup peering from Hub Vnet to LMS Vnet
