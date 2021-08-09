@@ -84,6 +84,17 @@
 ]
 ```
 
+*  Test-NetConnection -ComputerName 172.16.6.4 -InformationLevel Detailed
+```
+ComputerName           : 172.16.6.4
+RemoteAddress          : 172.16.6.4
+NameResolutionResults  : 172.16.6.4
+InterfaceAlias         : Hub
+SourceAddress          : 10.10.0.2
+NetRoute (NextHop)     : 0.0.0.0
+PingSucceeded          : True
+PingReplyDetails (RTT) : 8 ms
+```
 
 #### Azure VNet Peering
 * Setup peering from Hub Vnet to LMS Vnet
