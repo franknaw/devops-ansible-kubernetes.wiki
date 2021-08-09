@@ -96,6 +96,21 @@ PingSucceeded          : True
 PingReplyDetails (RTT) : 8 ms
 ```
 
+* az container logs --name lmscontainer --resource-group Development
+```
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.16.6.4. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.16.6.4. Set the 'ServerName' directive globally to suppress this message
+[Mon Aug 09 00:42:57.700205 2021] [mpm_prefork:notice] [pid 1] AH00163: Apache/2.4.38 (Debian) PHP/7.4.21 configured -- resuming normal operations
+[Mon Aug 09 00:42:57.700263 2021] [core:notice] [pid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Mon Aug 09 13:05:24.093123 2021] [autoindex:error] [pid 18] [client 10.10.0.2:59971] AH01276: Cannot serve directory /var/www/html/: No matching DirectoryIndex (index.php,index.html) found, and server-generated directory index forbidden by Options directive
+10.10.0.2 - - [09/Aug/2021:13:05:24 +0000] "GET / HTTP/1.1" 403 492 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36 Edg/92.0.902.62"
+10.10.0.2 - - [09/Aug/2021:13:05:24 +0000] "GET /favicon.ico HTTP/1.1" 404 488 "http://172.16.6.4/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36 Edg/92.0.902.62"
+10.10.0.2 - - [09/Aug/2021:13:06:15 +0000] "-" 408 0 "-" "-"
+10.10.0.2 - - [09/Aug/2021:13:07:25 +0000] "-" 408 0 "-" "-"
+10.10.0.2 - - [09/Aug/2021:13:07:25 +0000] "-" 408 0 "-" "-"
+```
+***
+
 #### Azure VNet Peering
 * Setup peering from Hub Vnet to LMS Vnet
 * Selected "Use this virtual networks gateway or route server"
