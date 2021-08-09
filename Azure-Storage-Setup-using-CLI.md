@@ -213,7 +213,9 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 ```
 ***
 
-#### Authorize Blob Container with a SAS Token
+#### Authorize Blob Container with a SAS (Shared Access Signature) Token
+SAS is a secure way to grant limited access to the resources in your storage account to the external world (clients, apps), without compromising your account keys
+
 * From the container settings select "Shared Access Tokens"
 * * From the "Shared Access Tokens" console select
 * * * Signing method: "Account Key"
