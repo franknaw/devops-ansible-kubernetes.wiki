@@ -245,16 +245,6 @@ az storage account revoke-delegation-keys \
     --name vhdsuploads \
     --resource-group migration
 ```
-```
-
- az container exec `
-   --exec-command bash `
-   --container-name lmscontainer `
-   --resource-group Development `
-   --subscription Development `
-   --name lmscontainer
-
-```
 
 
 ***
