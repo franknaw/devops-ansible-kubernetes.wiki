@@ -224,11 +224,11 @@ SAS is a secure way to grant limited access to the resources in your storage acc
 * * * Click "Generate SAS token and URL"
 * * * Copy and use the "Blob SAS Token" via CLI
 ````
-az storage blob upload \
-    --account-name vhdsuploads \
-    --container-name vhd \
-    --name test2 \
-    --file vhd-test2.txt \
+az storage blob upload `
+    --account-name vhdsuploads `
+    --container-name vhd `
+    --name "Name to give File upload" `
+    --file "The actual file" `
     --sas-token "<token>"
 
 Results:
@@ -245,6 +245,17 @@ az storage account revoke-delegation-keys \
     --name vhdsuploads \
     --resource-group migration
 ```
+```
+
+ az container exec `
+   --exec-command bash `
+   --container-name lmscontainer `
+   --resource-group Development `
+   --subscription Development `
+   --name lmscontainer
+
+```
+
 
 ***
 
