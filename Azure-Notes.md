@@ -135,20 +135,34 @@ az container exec --exec-command bash --container-name lmscontainer --resource-g
 ***
 
 ```
-Gateway:
-VPN: 10.10.0.0/22
-Gateway Hub Network: 172.16.0.0/22
+
+Development and Staging:
+
+    VPN: 10.10.0.0/24
+    Gateway Network: 172.16.0.0/22
+
 
 Development:
-LMS Network: 172.16.4.0/22
-CRMS Network: 172.16.8.0/22
-Range Resources Network: 172.16.16.0/22
+
+    LMS Network: 172.16.4.0/22
+    CRMS Network: 172.16.8.0/22
+    Range Resources Network: 172.16.16.0/22
+
 
 Staging:
-LMS Network: 172.31.4.0/22
-CRMS Network: 172.31.8.0/22
-Range Resources Network: 172.31.16.0/22
 
+    LMS Network: 172.31.4.0/22
+    CRMS Network: 172.31.8.0/22
+    Range Resources Network: 172.31.16.0/22
+
+
+
+Production:
+
+    Gateway Network: 10.16.0.0/22
+    LMS Network: 10.16.4.0/22
+    CRMS Network: 10.16.8.0/22
+    Range Resources Network: 10.16.16.0/22
 
 
 
