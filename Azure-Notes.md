@@ -110,6 +110,12 @@ AH00558: apache2: Could not reliably determine the server's fully qualified doma
 10.10.0.2 - - [09/Aug/2021:13:07:25 +0000] "-" 408 0 "-" "-"
 ```
 ***
+* docker exec -it <mycontainer> bash
+```
+az container exec --exec-command bash --container-name lmscontainer --resource-group Development --subscription Development --name lmscontainer
+```
+
+***
 
 #### Azure VNet Peering
 * Setup peering from Hub Vnet to LMS Vnet
