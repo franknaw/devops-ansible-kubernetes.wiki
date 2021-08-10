@@ -245,7 +245,7 @@ az storage account revoke-delegation-keys \
     --name vhdsuploads \
     --resource-group migration
 ```
-
+* https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-user-delegation-sas-create-cli
 
 ***
 
