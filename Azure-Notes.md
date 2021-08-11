@@ -114,7 +114,7 @@ AH00558: apache2: Could not reliably determine the server's fully qualified doma
 * * `sudo apt-get install -y docker.io`
 * docker exec -it <mycontainer> bash
 ```
-az container exec --exec-command bash --container-name lmscontainer --resource-group Development --subscription Development --name lmscontainer
+az container exec --exec-command bash --container-name moodle --resource-group Development --subscription Development --name lmscontainer-test
 ```
 
 ***
