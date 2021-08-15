@@ -1,6 +1,8 @@
+#### CRMS Parsers Terraform
 
 
-* was getting errors
+* When running `node index.js`, received the following errors
+
 ```
 npm update
 npm WARN eslint-config-airbnb@18.2.1 requires a peer of eslint-plugin-import@^2.22.1 but none is installed. You must install peer dependencies yourself.
@@ -11,8 +13,11 @@ npm WARN eslint-config-airbnb-base@14.2.1 requires a peer of eslint-plugin-impor
 npm WARN crms-parsers-terraform@1.0.0 No description
 ```
 
+* Install eslint
+* `npm install eslint-config-airbnb@18.2.1`
 
-* When running node index.js received these errors
+* Now When running `node index.js` received these errors
+
 ```
 node index.js 
 Targets found: 1
@@ -32,13 +37,13 @@ TypeError: [].concat(...).filter(...).map(...).flat is not a function
     at Module.load (internal/modules/cjs/loader.js:653:32)
 ```
 
-* node --version
-```
-v10.24.0
-```
+* Determined that I needed to update my node version to v12.x.
+* `node --version v10.24.0`
+
 
 * Needed to update node.
-* sudo dnf module list nodejs
+* `sudo dnf module list nodejs`
+
 ```
 CentOS Linux 8 - AppStream
 Name                                       Stream                                        Profiles                                                                  Summary                                               
@@ -53,7 +58,8 @@ nodejs                                     13                                   
 Hint: [d]efault, [e]nabled, [x]disabled, [i]nstalled
 ```
 
-* sudo dnf module reset nodejs:10
-* sudo dnf module enable nodejs:12
-* sudo dnf install nodejs
-* node --version `v12.22.3`
+* `sudo dnf module reset nodejs:10`
+* `sudo dnf module enable nodejs:12`
+* `sudo dnf install nodejs`
+* `node --version v12.22.3`
+
