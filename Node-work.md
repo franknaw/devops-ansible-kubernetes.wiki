@@ -16,7 +16,7 @@ npm WARN crms-parsers-terraform@1.0.0 No description
 * Install eslint
 * `npm install eslint-config-airbnb@18.2.1`
 
-* Now When running `node index.js` received these errors
+* Now, when running `node index.js` received these errors
 
 ```
 node index.js 
