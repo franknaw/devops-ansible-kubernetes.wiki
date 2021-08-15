@@ -62,4 +62,4 @@ Hint: [d]efault, [e]nabled, [x]disabled, [i]nstalled
 * `sudo dnf module enable nodejs:12`
 * `sudo dnf install nodejs`
 * `node --version v12.22.3`
-
+* `npm --version 6.14.13`
