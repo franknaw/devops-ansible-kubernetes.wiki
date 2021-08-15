@@ -63,3 +63,7 @@ Hint: [d]efault, [e]nabled, [x]disabled, [i]nstalled
 * `sudo dnf install nodejs`
 * `node --version v12.22.3`
 * `npm --version 6.14.13`
+
+
+#### References
+* https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-centos-8
