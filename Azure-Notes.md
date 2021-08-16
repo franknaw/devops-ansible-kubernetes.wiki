@@ -221,6 +221,6 @@ hashicorp                                                               Hashicor
 * https://github.com/hashicorp/terraform-provider-azurerm/blob/main/examples/virtual-machines/virtual_machine/provisioners/linux/main.tf
 * https://github.com/Azure/azure-sdk-for-node
 * https://github.com/Azure/azure-sdk-for-node/blob/master/examples/ARM/compute/vm-sample.js
-
-
+* https://tsuyoshiushio.medium.com/terragrunt-quick-start-with-azure-4a9a09ab2e21
+* https://docs.microsoft.com/en-us/azure/developer/terraform/overview
 
