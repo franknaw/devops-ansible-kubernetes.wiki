@@ -212,7 +212,15 @@ hashicorp                                                               Hashicor
 * https://charbelnemnom.com/use-azure-vpn-gateway-to-route-traffic-between-spoke-networks/
 * https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-point-to-site-rm-ps
 
-
+* https://docs.microsoft.com/en-us/azure/developer/terraform/create-linux-virtual-machine-with-infrastructure
+* https://learn.hashicorp.com/collections/terraform/azure-get-started
+* https://cloudskills.io/blog/terraform-azure-03
+* https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group
+* https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine
+* https://github.com/hashicorp/terraform-provider-azurerm/blob/main/examples/virtual-machines/linux/public-ip/main.tf
+* https://github.com/hashicorp/terraform-provider-azurerm/blob/main/examples/virtual-machines/virtual_machine/provisioners/linux/main.tf
+* https://github.com/Azure/azure-sdk-for-node
+* https://github.com/Azure/azure-sdk-for-node/blob/master/examples/ARM/compute/vm-sample.js
 
 
 
