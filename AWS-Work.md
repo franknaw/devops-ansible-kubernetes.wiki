@@ -9,41 +9,42 @@ aws ec2 create-volume \
 --availability-zone "us-gov-east-1a" \
 --no-encrypted \
 --volume-type "gp2" \
---size 80 \
+--size 500 \
 --no-multi-attach-enabled \
 
 {
     "AvailabilityZone": "us-gov-east-1a",
-    "CreateTime": "2021-08-17T13:12:02.000Z",
+    "CreateTime": "2021-08-17T20:15:16.000Z",
     "Encrypted": false,
-    "Size": 80,
+    "Size": 500,
     "SnapshotId": "",
     "State": "creating",
-    "VolumeId": "vol-0af1da521c8a4d7c2",
-    "Iops": 240,
+    "VolumeId": "vol-028d6b278df87f027",
+    "Iops": 1500,
     "Tags": [],
     "VolumeType": "gp2",
     "MultiAttachEnabled": false
 }
 
+
 aws ec2 create-tags \
-    --resources vol-0af1da521c8a4d7c2 --tags Key=Name,Value=vhd
+    --resources vol-028d6b278df87f027 --tags Key=Name,Value=vhd
 ```
 
 ```
-aws ec2 describe-volumes --volume-ids vol-0af1da521c8a4d7c2
+aws ec2 describe-volumes --volume-ids vol-028d6b278df87f027
 {
     "Volumes": [
         {
             "Attachments": [],
             "AvailabilityZone": "us-gov-east-1a",
-            "CreateTime": "2021-08-17T13:12:02.129Z",
+            "CreateTime": "2021-08-17T20:15:16.176Z",
             "Encrypted": false,
-            "Size": 80,
+            "Size": 500,
             "SnapshotId": "",
             "State": "available",
-            "VolumeId": "vol-0af1da521c8a4d7c2",
-            "Iops": 240,
+            "VolumeId": "vol-028d6b278df87f027",
+            "Iops": 1500,
             "Tags": [
                 {
                     "Key": "Name",
@@ -60,29 +61,30 @@ aws ec2 describe-volumes --volume-ids vol-0af1da521c8a4d7c2
 #### Attache Volume
 ```
 aws ec2 attach-volume \
-  --volume-id vol-0af1da521c8a4d7c2 \
+  --volume-id vol-028d6b278df87f027 \
   --instance-id i-0cc1dba8c1367f336 \
   --device /dev/sdf \
   --dry-run
 
 {
-    "AttachTime": "2021-08-17T19:42:56.381Z",
+    "AttachTime": "2021-08-17T20:18:14.689Z",
     "Device": "/dev/sdf",
     "InstanceId": "i-0cc1dba8c1367f336",
     "State": "attaching",
-    "VolumeId": "vol-0af1da521c8a4d7c2"
+    "VolumeId": "vol-028d6b278df87f027"
 }
 
-aws ec2 detach-volume --volume-id vol-0af1da521c8a4d7c2
+
+aws ec2 detach-volume --volume-id vol-028d6b278df87f027
 {
     "AttachTime": "2021-08-17T19:42:56.000Z",
     "Device": "/dev/sdf",
     "InstanceId": "i-0cc1dba8c1367f336",
     "State": "detaching",
-    "VolumeId": "vol-0af1da521c8a4d7c2"
+    "VolumeId": "vol-028d6b278df87f027"
 }
 
-aws ec2 delete-volume --volume-id vol-0af1da521c8a4d7c2
+aws ec2 delete-volume --volume-id vol-028d6b278df87f027
 
 
 ```
