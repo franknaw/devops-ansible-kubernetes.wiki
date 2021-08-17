@@ -57,6 +57,40 @@ aws ec2 describe-volumes --volume-ids vol-0af1da521c8a4d7c2
 }
 ```
 
+#### Attache Volume
+```
+aws ec2 attach-volume \
+  --volume-id vol-0af1da521c8a4d7c2 \
+  --instance-id i-0cc1dba8c1367f336 \
+  --device /dev/sdf \
+  --dry-run
+
+{
+    "AttachTime": "2021-08-17T19:42:56.381Z",
+    "Device": "/dev/sdf",
+    "InstanceId": "i-0cc1dba8c1367f336",
+    "State": "attaching",
+    "VolumeId": "vol-0af1da521c8a4d7c2"
+}
+
+aws ec2 detach-volume --volume-id vol-0af1da521c8a4d7c2
+{
+    "AttachTime": "2021-08-17T19:42:56.000Z",
+    "Device": "/dev/sdf",
+    "InstanceId": "i-0cc1dba8c1367f336",
+    "State": "detaching",
+    "VolumeId": "vol-0af1da521c8a4d7c2"
+}
+
+aws ec2 delete-volume --volume-id vol-0af1da521c8a4d7c2
+
+
+```
+
+* https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
+* https://docs.aws.amazon.com/cli/latest/reference/ec2/attach-volume.html
+* https://docs.aws.amazon.com/cli/latest/reference/opsworks/create-instance.html
+
 
 #### Create EC2 
 ```
