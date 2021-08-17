@@ -82,3 +82,29 @@ aws-cli/1.20.22 Python/3.6.8 Linux/4.18.0-305.10.2.el8_4.x86_64 botocore/1.21.22
 ```
 
 * https://linuxconfig.org/install-aws-cli-on-redhat-8
+
+
+#### VPCs
+
+* Dev
+* * dev-secure 10.7.0.0/16
+* * * dev-secure-a 10.8.1.0/14
+* * dev-app 10.8.0.0/16
+* * dev-web 10.9.0.0/16
+* * dev-range 10.10.0.0/16
+
+* Stage
+* * stage-secure 10.4.0.0/16
+* * stage-app 10.5.0.0/16
+* * stage-web 10.6.0.0/16
+* * stage-range 10.11.0.0/16
+
+* Prod
+* * prod-secure 10.1.0.0/16
+* * prod-app 10.2.0.0/16
+* * prod-web 10.3.0.0/16
+* * prod-range 10.12.0.0/16
+
+* default-vpc 172.31.0.0/16
+
+
