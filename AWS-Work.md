@@ -88,6 +88,42 @@ aws ec2 delete-volume --volume-id vol-028d6b278df87f027
 
 
 ```
+* `lsblk`
+* `sudo file -s /dev/nvme1n1`
+* `sudo lsblk -f`
+* `sudo mkfs -t xfs /dev/nvme1n1`
+```
+meta-data=/dev/nvme1n1           isize=512    agcount=4, agsize=32768000 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=0
+data     =                       bsize=4096   blocks=131072000, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0 ftype=1
+log      =internal log           bsize=4096   blocks=64000, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+```
+* `sudo mkdir /vhd`
+* `sudo mount /dev/nvme1n1 /vhd` 
+* `sudo lsblk -f`
+```
+NAME          FSTYPE LABEL UUID                                 MOUNTPOINT
+nvme0n1                                                         
+├─nvme0n1p1   xfs    /     2c418186-ef58-4f8e-9e21-7c8de84723ed /
+└─nvme0n1p128                                                   
+nvme1n1       xfs          38e74e8c-385b-4a89-979f-008940e201c3 /vhd
+```
+* `sudo blkid`
+* Edit /etc/fstab
+```
+UID=38e74e8c-385b-4a89-979f-008940e201c3     /vhd        xfs    defaults,noatime  0   2
+```
+* 0 means to not dump the filesystem and 2 means its a non-root device 
+* Verify
+* `sudo umount /vhd`
+* `sudo mount -a`
+
+
 * https://docs.aws.amazon.com/cli/latest/reference/ebs/
 * https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
 * https://docs.aws.amazon.com/cli/latest/reference/ec2/attach-volume.html
