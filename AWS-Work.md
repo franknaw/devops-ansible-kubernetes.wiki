@@ -88,11 +88,11 @@ aws ec2 delete-volume --volume-id vol-028d6b278df87f027
 
 
 ```
-
+* https://docs.aws.amazon.com/cli/latest/reference/ebs/
 * https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-using-volumes.html
 * https://docs.aws.amazon.com/cli/latest/reference/ec2/attach-volume.html
 * https://docs.aws.amazon.com/cli/latest/reference/opsworks/create-instance.html
-
+* https://docs.aws.amazon.com/cli/latest/reference/ec2/delete-volume.html
 
 #### Create EC2 
 ```
