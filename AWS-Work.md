@@ -26,6 +26,8 @@ aws ec2 create-volume \
     "MultiAttachEnabled": false
 }
 
+aws ec2 create-tags \
+    --resources vol-0af1da521c8a4d7c2 --tags Key=Name,Value=vhd
 
 
 
