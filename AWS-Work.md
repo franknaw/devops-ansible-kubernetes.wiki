@@ -114,6 +114,12 @@ nvme0n1
 nvme1n1       xfs          38e74e8c-385b-4a89-979f-008940e201c3 /vhd
 ```
 * `sudo blkid`
+```
+dev/nvme0n1: PTUUID="cd16d97e-8975-4d1b-bfd5-084d0c50dddf" PTTYPE="gpt"
+/dev/nvme0n1p1: LABEL="/" UUID="2c418186-ef58-4f8e-9e21-7c8de84723ed" TYPE="xfs" PARTLABEL="Linux" PARTUUID="9c15d96e-4f19-40c7-9659-3b24b68717ad"
+/dev/nvme0n1p128: PARTLABEL="BIOS Boot Partition" PARTUUID="df443f65-f9b3-4dfe-87a1-af35c999a39a"
+/dev/nvme1n1: UUID="38e74e8c-385b-4a89-979f-008940e201c3" TYPE="xfs"
+```
 * Edit /etc/fstab
 ```
 UID=38e74e8c-385b-4a89-979f-008940e201c3     /vhd        xfs    defaults,noatime  0   2
