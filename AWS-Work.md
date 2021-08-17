@@ -6,10 +6,34 @@
 
 ```
 aws ec2 create-volume \
---availability-zone us-gov-east-1a \
---tag-specifications Key=name,Value=VHD \
+--availability-zone "us-gov-east-1a" \
 --no-encrypted \
---volume-type gp2 \
+--volume-type "gp2" \
+--size 80 \
+--no-multi-attach-enabled \
+
+{
+    "AvailabilityZone": "us-gov-east-1a",
+    "CreateTime": "2021-08-17T13:12:02.000Z",
+    "Encrypted": false,
+    "Size": 80,
+    "SnapshotId": "",
+    "State": "creating",
+    "VolumeId": "vol-0af1da521c8a4d7c2",
+    "Iops": 240,
+    "Tags": [],
+    "VolumeType": "gp2",
+    "MultiAttachEnabled": false
+}
+
+
+
+
+aws ec2 create-volume \
+--availability-zone "us-gov-east-1a" \
+--tag-specifications [{"Key":"name", "Value":"VHD"}] \
+--no-encrypted \
+--volume-type "gp2" \
 --size 80 \
 --no-multi-attach-enabled \
 --dry-run \
