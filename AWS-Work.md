@@ -28,43 +28,19 @@ aws ec2 create-volume \
 
 aws ec2 create-tags \
     --resources vol-0af1da521c8a4d7c2 --tags Key=Name,Value=vhd
+```
 
+#### Create EC2 
+```
+aws ec2 create-instance
 
-
-aws ec2 create-volume \
---availability-zone "us-gov-east-1a" \
---tag-specifications [{"Key":"name", "Value":"VHD"}] \
---no-encrypted \
---volume-type "gp2" \
---size 80 \
---no-multi-attach-enabled \
---dry-run \
---generate-cli-skeleton \
-
-
---iops 1000
-
-[--kms-key-id <value>]
-[--outpost-arn <value>]
-
-[--snapshot-id <value>]
-[--dry-run | --no-dry-run]
-[--tag-specifications <value>]
-[--multi-attach-enabled | --no-multi-attach-enabled]
-[--throughput <value>]
-[--client-token <value>]
-[--cli-input-json <value>]
-[--generate-cli-skeleton <value>]
 ```
 
 
-
-
-
-
+* https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html
 * https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-creating-volume.html
 * https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ebs/index.html#cli-aws-ebs
-
+* https://docs.aws.amazon.com/cli/latest/reference/ec2/create-tags.html
 
 #### Update AWS CLI.
 * `aws --version`
