@@ -30,6 +30,34 @@ aws ec2 create-tags \
     --resources vol-0af1da521c8a4d7c2 --tags Key=Name,Value=vhd
 ```
 
+```
+aws ec2 describe-volumes --volume-ids vol-0af1da521c8a4d7c2
+{
+    "Volumes": [
+        {
+            "Attachments": [],
+            "AvailabilityZone": "us-gov-east-1a",
+            "CreateTime": "2021-08-17T13:12:02.129Z",
+            "Encrypted": false,
+            "Size": 80,
+            "SnapshotId": "",
+            "State": "available",
+            "VolumeId": "vol-0af1da521c8a4d7c2",
+            "Iops": 240,
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "vhd"
+                }
+            ],
+            "VolumeType": "gp2",
+            "MultiAttachEnabled": false
+        }
+    ]
+}
+```
+
+
 #### Create EC2 
 ```
 aws ec2 create-instance
