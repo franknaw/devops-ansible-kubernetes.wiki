@@ -213,6 +213,14 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 ```
 ***
 
+#### Download all blobs
+```
+az storage blob download-batch -d . -s vhd --pattern ARW* --account-name vhdsuploads --auth-mode login
+
+```
+
+***
+
 #### Authorize Blob Container with a SAS (Shared Access Signature) Token
 SAS is a secure way to grant limited access to the resources in your storage account to the external world (clients, apps), without compromising your account keys
 
