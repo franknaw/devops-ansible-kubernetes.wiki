@@ -218,6 +218,7 @@ test    BlockBlob    Cool         15        text/plain      2021-07-29T17:59:03+
 az storage blob download-batch -d . -s vhd --pattern ARW* --account-name vhdsuploads --auth-mode login
 
 ```
+* https://docs.microsoft.com/en-us/cli/azure/storage/blob?view=azure-cli-latest#az_storage_blob_download_batch
 
 ***
 
