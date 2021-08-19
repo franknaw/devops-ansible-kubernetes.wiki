@@ -1,8 +1,9 @@
 
+service control policies controlling action over IAM
 
 
 ```
-aws acm import-certificate --certificate fileb://server.domain.tld.crt --private-key fileb://server.domain.tld.key --certificate-chain fileb://ca.crt
+aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt --private-key fileb://train-dev.cisalearning.org.key --certificate-chain fileb://ca.crt
 {
     "CertificateArn": "arn:aws-us-gov:acm:us-gov-east-1:011334028644:certificate/943fa91f-1f92-493b-a4bd-82f28a29b5d3"
 }
