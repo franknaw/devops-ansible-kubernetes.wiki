@@ -12,4 +12,7 @@
 * * Azure resource groups are not directly comparable to AWS resource groups. While AWS allows a resource to be tagged into multiple resource groups, an Azure resource is always associated with one resource group
 
 
+`openssl pkcs12 -in client1.train-dev.cisalearning.org.crt -inkey client1.train-dev.cisalearning.org.key -export -out client1.train.pfx`
+* https://serverfault.com/questions/1043158/i-want-to-combine-my-rsa-public-with-my-rsa-private-to-a-pfx-that-i-can-use-to
+
 * https://docs.microsoft.com/en-us/azure/architecture/aws-professional/services
