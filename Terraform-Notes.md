@@ -28,3 +28,7 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
 * https://letslearndevops.com/2017/07/24/how-to-create-a-vpc-with-terraform/
 * https://medium.com/tensult/vpc-peering-using-terraform-105d554ed04d
 * https://github.com/nicksantamaria/example-terraform-aws-vpc-peering
+* https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_peering_connection_options
+* https://docs.aws.amazon.com/vpc/latest/peering/peering-scenarios.html
+* https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_peering_connection_accepter
+
