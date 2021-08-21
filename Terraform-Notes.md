@@ -31,4 +31,8 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
 * https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_peering_connection_options
 * https://docs.aws.amazon.com/vpc/latest/peering/peering-scenarios.html
 * https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc_peering_connection_accepter
+* https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/vpcs
+* https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity
+* https://aws.amazon.com/blogs/networking-and-content-delivery/vpc-sharing-a-new-approach-to-multiple-accounts-and-vpc-management/
+* https://www.nicksantamaria.net/post/how-to-peer-vpcs-with-terraform/
 
