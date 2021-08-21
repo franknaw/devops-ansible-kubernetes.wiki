@@ -35,4 +35,5 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
 * https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity
 * https://aws.amazon.com/blogs/networking-and-content-delivery/vpc-sharing-a-new-approach-to-multiple-accounts-and-vpc-management/
 * https://www.nicksantamaria.net/post/how-to-peer-vpcs-with-terraform/
-
+* https://hceris.com/provisioning-a-network-load-balancer-with-terraform/
+* https://codeburst.io/provisioning-an-application-load-balancer-with-terraform-166ba6ccf2b8
