@@ -17,3 +17,13 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
 * https://www.terraform.io/docs/cli/commands/import.html
 * https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/organizations_organizational_units
 * https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/organizations_organizational_unit
+* https://www.azavea.com/blog/2018/07/16/provisioning-acm-certificates-on-aws-with-terraform/
+* https://github.com/spucman/terraform-aws-client-vpn
+* https://timeular.com/blog/creating-an-aws-client-vpn-with-terraform/
+* https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-api-cli.html
+* https://www.bogotobogo.com/DevOps/Terraform/Terraform-VPC-Subnet-ELB-RouteTable-SecurityGroup-Apache-Server-1.php
+* https://www.middlewareinventory.com/blog/terraform-aws-example-ec2/
+* https://dev.betterdoc.org/infrastructure/2020/02/04/setting-up-a-nat-gateway-on-aws-using-terraform.html
+* https://github.com/alphagov/govuk-aws/tree/master/terraform/modules/aws
+* https://letslearndevops.com/2017/07/24/how-to-create-a-vpc-with-terraform/
+* https://medium.com/tensult/vpc-peering-using-terraform-105d554ed04d
