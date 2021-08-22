@@ -9,6 +9,13 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
 }
 ```
 
+```
+    // The issue why we are ignoring changes is that on every change
+    // terraform screws up most of the vpn associations
+    // see: https://github.com/hashicorp/terraform-provider-aws/issues/14717
+```
+
+
 
 * https://github.com/terraform-aws-modules/terraform-aws-vpn-gateway
 * https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html#mutual
