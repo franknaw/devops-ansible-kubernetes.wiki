@@ -15,6 +15,7 @@ aws acm import-certificate --certificate fileb://train-dev.cisalearning.org.crt 
     // see: https://github.com/hashicorp/terraform-provider-aws/issues/14717
 ```
 
+`aws ec2 describe-availability-zones --region us-gov-east-1`
 
 
 * https://github.com/terraform-aws-modules/terraform-aws-vpn-gateway
