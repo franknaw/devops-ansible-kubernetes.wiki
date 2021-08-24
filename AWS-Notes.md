@@ -24,3 +24,5 @@
 * https://konekti.us/post/simple-vpc-peering-with-terraform/
 * https://stackoverflow.com/questions/49743220/how-do-i-create-a-ssh-key-in-terraform-aws
 * https://discuss.hashicorp.com/t/vpc-peering-not-working-when-using-provider-with-assume-role-in-aws-credentials-file/1586
+* https://github.com/terraform-aws-modules/terraform-aws-alb/blob/v6.5.0/examples/complete-alb/main.tf
+* https://medium.com/cognitoiq/terraform-and-aws-application-load-balancers-62a6f8592bcf
