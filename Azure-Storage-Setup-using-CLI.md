@@ -263,6 +263,22 @@ az storage account revoke-delegation-keys `
 
 ***
 
+#### Check permissions 
+```
+ az storage account show -n vhdsuploads --query networkRuleSet
+{
+  "bypass": "AzureServices",
+  "defaultAction": "Allow",
+  "ipRules": [],
+  "resourceAccessRules": [],
+  "virtualNetworkRules": []
+}
+```
+
+***
+
+
+
 * https://docs.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az_storage_account_list
 * https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-cli
 * https://docs.microsoft.com/en-us/azure/storage/blobs/authorize-data-operations-portal
