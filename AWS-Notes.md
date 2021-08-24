@@ -16,3 +16,11 @@
 * https://serverfault.com/questions/1043158/i-want-to-combine-my-rsa-public-with-my-rsa-private-to-a-pfx-that-i-can-use-to
 
 * https://docs.microsoft.com/en-us/azure/architecture/aws-professional/services
+* https://stackoverflow.com/questions/59959363/terraform-template-for-aws-route-table
+* https://github.com/jetbrains-infra/terraform-aws-vpc-with-private-subnets-and-nat/blob/master/security_group.tf
+* https://github.com/terraform-google-modules/terraform-google-network/blob/v3.4.0/modules/network-peering/main.tf
+* https://github.com/grem11n/terraform-aws-vpc-peering
+* https://github.com/cloudposse/terraform-aws-vpc-peering
+* https://konekti.us/post/simple-vpc-peering-with-terraform/
+* https://stackoverflow.com/questions/49743220/how-do-i-create-a-ssh-key-in-terraform-aws
+* https://discuss.hashicorp.com/t/vpc-peering-not-working-when-using-provider-with-assume-role-in-aws-credentials-file/1586
