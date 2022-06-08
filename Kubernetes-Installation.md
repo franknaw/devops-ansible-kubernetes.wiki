@@ -18,3 +18,8 @@
 * https://minikube.sigs.k8s.io/docs/start/#what-youll-need
 
 
+
+***
+### Notes
+* `invalid apiVersion client.authentication.k8s.io/v1alpha1`
+* Run `pip3 install awscli --upgrade --user`
