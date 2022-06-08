@@ -10,6 +10,11 @@
 * minikube start
 * minikube kubectl -- get po -A
 
+### eksctl
+* curl --silent --location "https://github.com/weaveworks/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz" | tar xz -C /tmp
+* sudo mv /tmp/eksctl /usr/local/bin
+
+
 ***
 ### References
 * https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
